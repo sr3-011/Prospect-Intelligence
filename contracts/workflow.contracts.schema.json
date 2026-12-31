@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/zamp-prospect-intelligence/workflow.contracts.schema.json",
+  "title": "Zamp Prospect Intelligence workflow contracts",
+  "type": "object",
+  "$defs": {
+    "ProspectInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prospectName", "companyName", "jobDesignation", "productOrService", "valueProposition"],
+      "properties": {
+        "prospectName": { "type": "string", "minLength": 1 },
+        "companyName": { "type": "string", "minLength": 1 },
+        "jobDesignation": { "type": "string", "minLength": 1 },
+        "companyWebsite": { "type": "string", "format": "uri" },
+        "productOrService": { "type": "string", "minLength": 1 },
+        "valueProposition": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ResearchSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "url", "title", "retrievedAt", "accessible"],
+      "properties": {
+        "sourceId": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "title": { "type": "string" },
+        "publisher": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "accessible": { "type": "boolean" },
+        "snippet": { "type": "string" }
+      }
+    },
+    "ResearchFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["findingId", "sourceId", "title", "snippet", "evidenceType", "isStale", "relevance"],
+      "properties": {
+        "findingId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "title": { "type": "string" },
+        "snippet": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "evidenceType": { "enum": ["fact", "inference"] },
+        "isStale": { "type": "boolean" },
+        "relevance": { "enum": ["high", "medium", "low"] }
+      }
+    },
+    "BusinessSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signalId", "summary", "implication", "evidenceIds", "evidenceType", "recency"],
+      "properties": {
+        "signalId": { "type": "string" },
+        "summary": { "type": "string" },
+        "implication": { "type": "string" },
+        "evidenceIds": { "type": "array", "items": { "type": "string" } },
+        "evidenceType": { "enum": ["fact", "inference"] },
+        "recency": { "enum": ["recent", "dated", "unknown"] }
+      }
+    },
+    "SignalScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selectedSignalId", "score", "productRelevance", "roleRelevance", "evidenceStrength", "recency", "explanation"],
+      "properties": {
+        "selectedSignalId": { "type": "string" },
+        "score": { "type": "number", "minimum": 0, "maximum": 10 },
+        "productRelevance": { "type": "number", "minimum": 0, "maximum": 10 },
+        "roleRelevance": { "type": "number", "minimum": 0, "maximum": 10 },
+        "evidenceStrength": { "type": "number", "minimum": 0, "maximum": 10 },
+        "recency": { "type": "number", "minimum": 0, "maximum": 10 },
+        "explanation": { "type": "string" }
+      }
+    },
+    "EmailDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "opening", "observation", "valueProposition", "callToAction", "body", "evidenceIds", "generationMode"],
+      "properties": {
+        "subject": { "type": "string" },
+        "opening": { "type": "string" },
+        "observation": { "type": "string" },
+        "valueProposition": { "type": "string" },
+        "callToAction": { "type": "string" },
+        "body": { "type": "string" },
+        "evidenceIds": { "type": "array", "items": { "type": "string" } },
+        "generationMode": { "enum": ["ai", "deterministic-fallback"] }
+      }
+    },
+    "ValidationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["isValid", "isReviewReady", "issues", "checkedClaimIds", "validatedAt"],
+      "properties": {
+        "isValid": { "type": "boolean" },
+        "isReviewReady": { "type": "boolean" },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "severity", "message", "affectedEvidenceIds"],
+            "properties": {
+              "code": { "enum": ["unsupported_claim", "stale_research", "source_inaccessible", "generic_message", "conflicting_evidence", "weak_evidence"] },
+              "severity": { "enum": ["warning", "error"] },
+              "message": { "type": "string" },
+              "affectedEvidenceIds": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "checkedClaimIds": { "type": "array", "items": { "type": "string" } },
+        "validatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ValidationIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "message", "affectedEvidenceIds"],
+      "properties": {
+        "code": { "enum": ["unsupported_claim", "stale_research", "source_inaccessible", "generic_message", "conflicting_evidence", "weak_evidence"] },
+        "severity": { "enum": ["warning", "error"] },
+        "message": { "type": "string" },
+        "affectedEvidenceIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "WorkflowError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "code", "message", "retryable", "occurredAt"],
+      "properties": {
+        "stage": { "$ref": "#/$defs/WorkflowStageName" },
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "retryable": { "type": "boolean" },
+        "occurredAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "WorkflowStageName": {
+      "enum": ["input-normalisation", "research-collection", "research-cleaning", "signal-extraction", "relevance-scoring", "personalisation", "validation", "persistence", "human-review"]
+    },
+    "WorkflowStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status"],
+      "properties": {
+        "name": { "$ref": "#/$defs/WorkflowStageName" },
+        "status": { "enum": ["pending", "running", "completed", "failed", "skipped"] },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "output": {},
+        "error": { "$ref": "#/$defs/WorkflowError" }
+      }
+    },
+    "WorkflowRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runId", "prospect", "status", "createdAt", "updatedAt", "stages", "sources", "findings", "signals", "reviewStatus"],
+      "properties": {
+        "runId": { "type": "string" },
+        "prospect": { "$ref": "#/$defs/ProspectInput" },
+        "status": { "enum": ["queued", "running", "completed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "stages": { "type": "array", "items": { "$ref": "#/$defs/WorkflowStage" } },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/ResearchSource" } },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/ResearchFinding" } },
+        "signals": { "type": "array", "items": { "$ref": "#/$defs/BusinessSignal" } },
+        "selectedSignal": { "$ref": "#/$defs/BusinessSignal" },
+        "score": { "$ref": "#/$defs/SignalScore" },
+        "emailDraft": { "$ref": "#/$defs/EmailDraft" },
+        "validation": { "$ref": "#/$defs/ValidationResult" },
+        "reviewStatus": { "enum": ["draft", "approved", "rejected"] },
+        "error": { "$ref": "#/$defs/WorkflowError" }
+      }
+    },
+    "StageInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runId", "payload"],
+      "properties": { "runId": { "type": "string" }, "payload": {} }
+    },
+    "StageOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runId", "payload"],
+      "properties": { "runId": { "type": "string" }, "payload": {} }
+    }
+  },
+  "properties": {
+    "prospectInput": { "$ref": "#/$defs/ProspectInput" },
+    "researchSource": { "$ref": "#/$defs/ResearchSource" },
+    "researchFinding": { "$ref": "#/$defs/ResearchFinding" },
+    "businessSignal": { "$ref": "#/$defs/BusinessSignal" },
+    "signalScore": { "$ref": "#/$defs/SignalScore" },
+    "emailDraft": { "$ref": "#/$defs/EmailDraft" },
+    "validationResult": { "$ref": "#/$defs/ValidationResult" }
+  }
+}
