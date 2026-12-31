@@ -1,15 +1,19 @@
-# n8n workflow
+# n8n workflows
 
-This folder will contain the importable workflow JSON and workflow-specific setup notes.
+This folder contains n8n workflow exports and setup documentation.
 
-## Milestone boundary
+## Milestone 2 webhook
 
-No workflow has been implemented yet. The first webhook is reserved for Milestone 2.
+The importable workflow is:
 
-## Future workflow conventions
+- `workflows/prospect-intelligence-webhook.json`
 
-- Separate nodes or sub-workflows for each stage responsibility.
-- Validate every stage input and output against the shared contracts.
-- Preserve source URLs and evidence identifiers.
-- Return structured workflow errors.
-- Store all review state through the persistence boundary.
+It accepts one POST prospect request and validates, normalizes, identifies, and returns a structured response. It does not collect research, call AI, generate email, or persist workflow runs.
+
+## Workflow conventions
+
+- The `prospectName`, `jobDesignation`, `companyName`, `productOrService`, and `valueProposition` fields are required.
+- `companyWebsite` is optional and must be an HTTP or HTTPS URL when supplied.
+- Valid requests receive `status: "accepted"` and a unique `run_id`.
+- Invalid requests receive HTTP 400 and field-specific error details.
+- Stage names use the shared workflow contract conventions.

@@ -43,4 +43,94 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .field::placeholder { color: #adb0b7; }
 .field:focus { border-color: #aeb6ea; box-shadow: 0 0 0 3px rgba(102, 116, 214, 0.10); }
 
+.field-with-icon {
+  padding-left: 40px !important;
+}
+
 ::selection { background: #e1e5ff; color: #17181c; }
+
+/* Application theme */
+html.dark {
+  color-scheme: dark;
+  --background: #0f1115;
+  --foreground: #edf0f5;
+}
+
+html.dark body,
+html.dark [class*="bg-[#f5f6f8]"],
+html.dark [class*="bg-[#f5f6f8]/"] {
+  background: #0f1115 !important;
+  color: #edf0f5;
+}
+
+html.dark [class*="bg-[#fcfcfd]"],
+html.dark [class*="bg-[#fafafa]"] {
+  background: #151820 !important;
+}
+
+html.dark .bg-white {
+  background: #171a21 !important;
+}
+
+html.dark [class*="border-[#e7e8ec]"],
+html.dark [class*="border-[#eceef1]"],
+html.dark [class*="border-[#e3e5e9]"],
+html.dark [class*="border-[#e1e3e7]"],
+html.dark [class*="border-[#e8e9ed]"] {
+  border-color: #2a2e38 !important;
+}
+
+html.dark [class*="text-[#17181c]"],
+html.dark [class*="text-[#24262b]"],
+html.dark [class*="text-[#303238]"],
+html.dark [class*="text-[#555963]"],
+html.dark [class*="text-[#62656e]"],
+html.dark [class*="text-[#686b74]"],
+html.dark [class*="text-[#737781]"],
+html.dark [class*="text-[#777b85]"],
+html.dark [class*="text-[#858992]"],
+html.dark [class*="text-[#9699a2]"],
+html.dark [class*="text-[#999ca4]"],
+html.dark [class*="text-[#9a9da6]"],
+html.dark [class*="text-[#a2a4ab]"],
+html.dark [class*="text-[#adb0b7]"],
+html.dark [class*="text-[#adafb6]"],
+html.dark [class*="text-[#bbbfc6]"] {
+  color: #cbd1dc !important;
+}
+
+html.dark [class*="bg-[#eceefe]"],
+html.dark [class*="bg-[#f7f8ff]"],
+html.dark [class*="bg-[#f5f6ff]"],
+html.dark [class*="bg-[#e7e9ff]"] {
+  background: #252a3d !important;
+}
+
+html.dark [class*="bg-[#f2f3f5]"],
+html.dark [class*="bg-[#f4f5f7]"],
+html.dark [class*="bg-[#f1f2f4]"],
+html.dark [class*="bg-[#f1f2f5]"],
+html.dark [class*="bg-[#fafafa]"],
+html.dark [class*="bg-[#edf7f1]"],
+html.dark [class*="bg-[#e8f5ed]"] {
+  background: #20242d !important;
+}
+
+html.dark .field {
+  border-color: #343945;
+  background: #11141a;
+  color: #edf0f5;
+}
+
+html.dark .field::placeholder {
+  color: #7f8796;
+}
+
+html.dark [class*="divide-[#f0f1f3]"] > * + * {
+  border-color: #2a2e38 !important;
+}
+
+.theme-sun { display: none; }
+.theme-moon { display: block; }
+html.dark .theme-sun { display: block; }
+html.dark .theme-moon { display: none; }
