@@ -2,6 +2,8 @@ export type WorkflowStatus = 'queued' | 'running' | 'completed' | 'failed';
 export type StageStatus = 'pending' | 'running' | 'completed' | 'failed' | 'skipped';
 export type ReviewStatus = 'draft' | 'approved' | 'rejected';
 export type EvidenceType = 'fact' | 'inference';
+export type ResearchSourceType = 'google-news-rss' | 'company-website' | 'public-announcement';
+export type ResearchCollectionStatus = 'completed' | 'partial' | 'empty' | 'failed';
 
 export interface ProspectInput {
   prospectName: string;
@@ -16,10 +18,13 @@ export interface ResearchSource {
   sourceId: string;
   url: string;
   title: string;
+  sourceType: ResearchSourceType;
   publisher?: string;
   publishedAt?: string;
   retrievedAt: string;
   accessible: boolean;
+  status: 'available' | 'empty' | 'unavailable';
+  unavailableReason?: string;
   snippet?: string;
 }
 
@@ -123,6 +128,7 @@ export interface WorkflowRun {
   validation?: ValidationResult;
   reviewStatus: ReviewStatus;
   error?: WorkflowError;
+  research?: ResearchCollectionResult;
 }
 
 export interface StageInput<T> {
@@ -133,4 +139,12 @@ export interface StageInput<T> {
 export interface StageOutput<T> {
   runId: string;
   payload: T;
+}
+
+export interface ResearchCollectionResult {
+  status: ResearchCollectionStatus;
+  sources: ResearchSource[];
+  findings: ResearchFinding[];
+  collectedAt: string;
+  message: string;
 }

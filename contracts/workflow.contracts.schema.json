@@ -20,15 +20,18 @@
     "ResearchSource": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sourceId", "url", "title", "retrievedAt", "accessible"],
+      "required": ["sourceId", "url", "title", "sourceType", "retrievedAt", "accessible", "status"],
       "properties": {
         "sourceId": { "type": "string" },
         "url": { "type": "string", "format": "uri" },
         "title": { "type": "string" },
+        "sourceType": { "enum": ["google-news-rss", "company-website", "public-announcement"] },
         "publisher": { "type": "string" },
         "publishedAt": { "type": "string", "format": "date-time" },
         "retrievedAt": { "type": "string", "format": "date-time" },
         "accessible": { "type": "boolean" },
+        "status": { "enum": ["available", "empty", "unavailable"] },
+        "unavailableReason": { "type": "string" },
         "snippet": { "type": "string" }
       }
     },
@@ -186,6 +189,21 @@
       "additionalProperties": false,
       "required": ["runId", "payload"],
       "properties": { "runId": { "type": "string" }, "payload": {} }
+    },
+    "ResearchCollectionStatus": {
+      "enum": ["completed", "partial", "empty", "failed"]
+    },
+    "ResearchCollectionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "sources", "findings", "collectedAt", "message"],
+      "properties": {
+        "status": { "$ref": "#/$defs/ResearchCollectionStatus" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/ResearchSource" } },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/ResearchFinding" } },
+        "collectedAt": { "type": "string", "format": "date-time" },
+        "message": { "type": "string" }
+      }
     }
   },
   "properties": {
