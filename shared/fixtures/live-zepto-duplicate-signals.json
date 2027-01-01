@@ -1,0 +1,716 @@
+[
+  {
+    "signalId": "signal_finding_rss_1_funding_1",
+    "signalType": "funding",
+    "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+    "description": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_1",
+        "sourceId": "rss_1",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+        "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+        "snippet": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+        "publishedAt": "2027-01-01T06:08:00.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_1",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+    "publishedAt": "2027-01-01T06:08:00.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 85,
+    "confidenceScore": 86,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_1"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_1"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"raises Rs 444 cr\" and the company name occur in the same headline sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_1_funding_2",
+    "signalType": "funding",
+    "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+    "description": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_1",
+        "sourceId": "rss_1",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+        "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+        "snippet": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+        "publishedAt": "2027-01-01T06:08:00.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_1",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+    "publishedAt": "2027-01-01T06:08:00.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_1"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_1"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"raises Rs 444 cr\" and the company name occur in the same description sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_1_funding_3",
+    "signalType": "funding",
+    "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+    "description": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_1",
+        "sourceId": "rss_1",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+        "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+        "snippet": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+        "publishedAt": "2027-01-01T06:08:00.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_1",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+    "publishedAt": "2027-01-01T06:08:00.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_1"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_1"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"raises ₹444 crore\" and the company name occur in the same description sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_1_funding_4",
+    "signalType": "funding",
+    "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+    "description": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_1",
+        "sourceId": "rss_1",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+        "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+        "snippet": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+        "publishedAt": "2027-01-01T06:08:00.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_1",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+    "publishedAt": "2027-01-01T06:08:00.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_1"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_1"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"raises ₹444 crore\" and the company name occur in the same description sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_3_funding_5",
+    "signalType": "funding",
+    "title": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO - Kotak Neo",
+    "description": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO&nbsp;&nbsp;Kotak Neo",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_3",
+        "sourceId": "rss_3",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWnpwZ0puOFpLeFpxeGR1dHhZaXlzQjI3NW5aMlBkSHZpUHkwaVhNTVlQNThiYlRTQWdUMzA5M245a0U1bDcyU2RXZmVHaDVVem83elBkN3NYWXlnc2xhLVV2NjkxWEpYczFOUEYtaXZlSDN1Zzl3VE1PLVgxVkxIb0xzVlVIWGF1YXYtNS1Id3FZcE5EOHRoQTM5R1NSZnlJLU1PV0hDOGJYc3AzZEpHQkdGRVpKc3BBdzdpYVNKV3IxUWd4cjRZTVJiZ1dQV1o2MW00RFJrUXA1dWgtSTNXdlpva1JBa0V2S0JpV3hMZlRucUlR?oc=5",
+        "title": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO - Kotak Neo",
+        "snippet": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO&nbsp;&nbsp;Kotak Neo",
+        "publishedAt": "2027-01-01T08:44:03.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_3",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWnpwZ0puOFpLeFpxeGR1dHhZaXlzQjI3NW5aMlBkSHZpUHkwaVhNTVlQNThiYlRTQWdUMzA5M245a0U1bDcyU2RXZmVHaDVVem83elBkN3NYWXlnc2xhLVV2NjkxWEpYczFOUEYtaXZlSDN1Zzl3VE1PLVgxVkxIb0xzVlVIWGF1YXYtNS1Id3FZcE5EOHRoQTM5R1NSZnlJLU1PV0hDOGJYc3AzZEpHQkdGRVpKc3BBdzdpYVNKV3IxUWd4cjRZTVJiZ1dQV1o2MW00RFJrUXA1dWgtSTNXdlpva1JBa0V2S0JpV3hMZlRucUlR?oc=5",
+    "publishedAt": "2027-01-01T08:44:03.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 85,
+    "confidenceScore": 86,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_3"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_3"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"Raises Over ₹444 Crore\" and the company name occur in the same headline sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_3_funding_6",
+    "signalType": "funding",
+    "title": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO - Kotak Neo",
+    "description": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO&nbsp;&nbsp;Kotak Neo",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_3",
+        "sourceId": "rss_3",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWnpwZ0puOFpLeFpxeGR1dHhZaXlzQjI3NW5aMlBkSHZpUHkwaVhNTVlQNThiYlRTQWdUMzA5M245a0U1bDcyU2RXZmVHaDVVem83elBkN3NYWXlnc2xhLVV2NjkxWEpYczFOUEYtaXZlSDN1Zzl3VE1PLVgxVkxIb0xzVlVIWGF1YXYtNS1Id3FZcE5EOHRoQTM5R1NSZnlJLU1PV0hDOGJYc3AzZEpHQkdGRVpKc3BBdzdpYVNKV3IxUWd4cjRZTVJiZ1dQV1o2MW00RFJrUXA1dWgtSTNXdlpva1JBa0V2S0JpV3hMZlRucUlR?oc=5",
+        "title": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO - Kotak Neo",
+        "snippet": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO&nbsp;&nbsp;Kotak Neo",
+        "publishedAt": "2027-01-01T08:44:03.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_3",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWnpwZ0puOFpLeFpxeGR1dHhZaXlzQjI3NW5aMlBkSHZpUHkwaVhNTVlQNThiYlRTQWdUMzA5M245a0U1bDcyU2RXZmVHaDVVem83elBkN3NYWXlnc2xhLVV2NjkxWEpYczFOUEYtaXZlSDN1Zzl3VE1PLVgxVkxIb0xzVlVIWGF1YXYtNS1Id3FZcE5EOHRoQTM5R1NSZnlJLU1PV0hDOGJYc3AzZEpHQkdGRVpKc3BBdzdpYVNKV3IxUWd4cjRZTVJiZ1dQV1o2MW00RFJrUXA1dWgtSTNXdlpva1JBa0V2S0JpV3hMZlRucUlR?oc=5",
+    "publishedAt": "2027-01-01T08:44:03.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_3"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_3"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"Raises Over ₹444 Crore\" and the company name occur in the same description sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_4_funding_7",
+    "signalType": "funding",
+    "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - Moneycontrol.com",
+    "description": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;Moneycontrol.com",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_4",
+        "sourceId": "rss_4",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSl9EUTdqVTd2aVhuWTEzcGIxeWpJZzNuZXVkZXlOc0M2ZkRlWU1UV2xhaFJfaXU1TmtEQWVRSTZQMEdXRFVjU3VCTGJlYjBCSXBuR1lPVXZadDhEM01yUndxUzNVN3c3eU45WU02WThKc09lM3ZpMDByMFBqNXVkNVlpV0xuemRIMEhXdF9zRTBWMV9IZTBGaEI2MU1iVHhXTXhLYjdKM0tNa3FLV090U2FJZ3BrOEFibC1XWVNKWWRHMVBKQkc0bdIBzgFBVV95cUxPVGhzNF9YWTFCckUtZTZmcVJFWmhKZlNYeU11M214c3dLRGJWc2JBQ0ZELXhzRkR4M3l5RUhuTk9lSU5kQ3VPUFdyWWFJSHp3dm5PMVNtQUtVaDQtc3dBU1I5blpEMDR2V2EzZ0pVT3FocG1RNW9QbFM4X1kxTnJkQnN3SUYyQnhXSGlBUUh2UXlISlRBbWdZQURzeGM2U0xRY0JJbTl3T3hvRkt3SWtPNjFDbmhMU1pDQW11V3hObG5JZWtycTdLNk1NdmU3UQ?oc=5",
+        "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - Moneycontrol.com",
+        "snippet": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;Moneycontrol.com",
+        "publishedAt": "2027-01-01T03:13:58.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_4",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSl9EUTdqVTd2aVhuWTEzcGIxeWpJZzNuZXVkZXlOc0M2ZkRlWU1UV2xhaFJfaXU1TmtEQWVRSTZQMEdXRFVjU3VCTGJlYjBCSXBuR1lPVXZadDhEM01yUndxUzNVN3c3eU45WU02WThKc09lM3ZpMDByMFBqNXVkNVlpV0xuemRIMEhXdF9zRTBWMV9IZTBGaEI2MU1iVHhXTXhLYjdKM0tNa3FLV090U2FJZ3BrOEFibC1XWVNKWWRHMVBKQkc0bdIBzgFBVV95cUxPVGhzNF9YWTFCckUtZTZmcVJFWmhKZlNYeU11M214c3dLRGJWc2JBQ0ZELXhzRkR4M3l5RUhuTk9lSU5kQ3VPUFdyWWFJSHp3dm5PMVNtQUtVaDQtc3dBU1I5blpEMDR2V2EzZ0pVT3FocG1RNW9QbFM4X1kxTnJkQnN3SUYyQnhXSGlBUUh2UXlISlRBbWdZQURzeGM2U0xRY0JJbTl3T3hvRkt3SWtPNjFDbmhMU1pDQW11V3hObG5JZWtycTdLNk1NdmU3UQ?oc=5",
+    "publishedAt": "2027-01-01T03:13:58.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 85,
+    "confidenceScore": 86,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_4"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_4"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"raises Rs 444 crore\" and the company name occur in the same headline sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_4_funding_8",
+    "signalType": "funding",
+    "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - Moneycontrol.com",
+    "description": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;Moneycontrol.com",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_4",
+        "sourceId": "rss_4",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSl9EUTdqVTd2aVhuWTEzcGIxeWpJZzNuZXVkZXlOc0M2ZkRlWU1UV2xhaFJfaXU1TmtEQWVRSTZQMEdXRFVjU3VCTGJlYjBCSXBuR1lPVXZadDhEM01yUndxUzNVN3c3eU45WU02WThKc09lM3ZpMDByMFBqNXVkNVlpV0xuemRIMEhXdF9zRTBWMV9IZTBGaEI2MU1iVHhXTXhLYjdKM0tNa3FLV090U2FJZ3BrOEFibC1XWVNKWWRHMVBKQkc0bdIBzgFBVV95cUxPVGhzNF9YWTFCckUtZTZmcVJFWmhKZlNYeU11M214c3dLRGJWc2JBQ0ZELXhzRkR4M3l5RUhuTk9lSU5kQ3VPUFdyWWFJSHp3dm5PMVNtQUtVaDQtc3dBU1I5blpEMDR2V2EzZ0pVT3FocG1RNW9QbFM4X1kxTnJkQnN3SUYyQnhXSGlBUUh2UXlISlRBbWdZQURzeGM2U0xRY0JJbTl3T3hvRkt3SWtPNjFDbmhMU1pDQW11V3hObG5JZWtycTdLNk1NdmU3UQ?oc=5",
+        "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - Moneycontrol.com",
+        "snippet": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;Moneycontrol.com",
+        "publishedAt": "2027-01-01T03:13:58.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_4",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSl9EUTdqVTd2aVhuWTEzcGIxeWpJZzNuZXVkZXlOc0M2ZkRlWU1UV2xhaFJfaXU1TmtEQWVRSTZQMEdXRFVjU3VCTGJlYjBCSXBuR1lPVXZadDhEM01yUndxUzNVN3c3eU45WU02WThKc09lM3ZpMDByMFBqNXVkNVlpV0xuemRIMEhXdF9zRTBWMV9IZTBGaEI2MU1iVHhXTXhLYjdKM0tNa3FLV090U2FJZ3BrOEFibC1XWVNKWWRHMVBKQkc0bdIBzgFBVV95cUxPVGhzNF9YWTFCckUtZTZmcVJFWmhKZlNYeU11M214c3dLRGJWc2JBQ0ZELXhzRkR4M3l5RUhuTk9lSU5kQ3VPUFdyWWFJSHp3dm5PMVNtQUtVaDQtc3dBU1I5blpEMDR2V2EzZ0pVT3FocG1RNW9QbFM4X1kxTnJkQnN3SUYyQnhXSGlBUUh2UXlISlRBbWdZQURzeGM2U0xRY0JJbTl3T3hvRkt3SWtPNjFDbmhMU1pDQW11V3hObG5JZWtycTdLNk1NdmU3UQ?oc=5",
+    "publishedAt": "2027-01-01T03:13:58.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_4"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_4"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"raises Rs 444 crore\" and the company name occur in the same description sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_5_funding_9",
+    "signalType": "funding",
+    "title": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement - BW Disrupt",
+    "description": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement&nbsp;&nbsp;BW Disrupt",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_5",
+        "sourceId": "rss_5",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ2RZUllQVVpUNWRGVkNwcC1ka2tWaHVDSUpSZkp4V0Y0TlpYVkFCclhaeFdGekV0OE81TzdCaEJQTGl2RndjZTlWTi1NN2RLcUlma0ZCbGtJRDJ3UjVJYnp0b2dxRFZUOWlhOFR0amVJV1d4dFNsSDJ0dW5SeERMVEhiUEFRbERLeWdjMG5tcE05Tlh1QU54Z1BXQUJ2NzdXejExV2QyZw?oc=5",
+        "title": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement - BW Disrupt",
+        "snippet": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement&nbsp;&nbsp;BW Disrupt",
+        "publishedAt": "2027-01-01T10:35:51.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_5",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ2RZUllQVVpUNWRGVkNwcC1ka2tWaHVDSUpSZkp4V0Y0TlpYVkFCclhaeFdGekV0OE81TzdCaEJQTGl2RndjZTlWTi1NN2RLcUlma0ZCbGtJRDJ3UjVJYnp0b2dxRFZUOWlhOFR0amVJV1d4dFNsSDJ0dW5SeERMVEhiUEFRbERLeWdjMG5tcE05Tlh1QU54Z1BXQUJ2NzdXejExV2QyZw?oc=5",
+    "publishedAt": "2027-01-01T10:35:51.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 85,
+    "confidenceScore": 86,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_5"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_5"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"Raises Rs 444.36 Cr\" and the company name occur in the same headline sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_5_funding_10",
+    "signalType": "funding",
+    "title": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement - BW Disrupt",
+    "description": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement&nbsp;&nbsp;BW Disrupt",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_5",
+        "sourceId": "rss_5",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ2RZUllQVVpUNWRGVkNwcC1ka2tWaHVDSUpSZkp4V0Y0TlpYVkFCclhaeFdGekV0OE81TzdCaEJQTGl2RndjZTlWTi1NN2RLcUlma0ZCbGtJRDJ3UjVJYnp0b2dxRFZUOWlhOFR0amVJV1d4dFNsSDJ0dW5SeERMVEhiUEFRbERLeWdjMG5tcE05Tlh1QU54Z1BXQUJ2NzdXejExV2QyZw?oc=5",
+        "title": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement - BW Disrupt",
+        "snippet": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement&nbsp;&nbsp;BW Disrupt",
+        "publishedAt": "2027-01-01T10:35:51.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_5",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ2RZUllQVVpUNWRGVkNwcC1ka2tWaHVDSUpSZkp4V0Y0TlpYVkFCclhaeFdGekV0OE81TzdCaEJQTGl2RndjZTlWTi1NN2RLcUlma0ZCbGtJRDJ3UjVJYnp0b2dxRFZUOWlhOFR0amVJV1d4dFNsSDJ0dW5SeERMVEhiUEFRbERLeWdjMG5tcE05Tlh1QU54Z1BXQUJ2NzdXejExV2QyZw?oc=5",
+    "publishedAt": "2027-01-01T10:35:51.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_5"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_5"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"Raises Rs 444.36 Cr\" and the company name occur in the same description sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_6_funding_11",
+    "signalType": "funding",
+    "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - The Financial Express",
+    "description": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;The Financial Express",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_6",
+        "sourceId": "rss_6",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZjRnU09yN0hRNEx3REpFTVotcWI0Rkh2czJ4QlpwQUgyVE44OFhqOTJwNHhPRkN0dHhnbXVhaGZpd1R6LUpEWmlOYXBRMlpFVkQwU3VNNkNyV1BmLTNmcE9JYkxCSXh4bC1NWFlpT3FmZ2NTbU5XTlpqVjROZ3hNRGQ4SWYxX3RpYmxYOXFwcUg1aWlaeFBzRVFtUXkwdlVxeHdOX29KZW5lTWFnd3VjdmhrQ1hXdGhYSy1sREZIRlpIQdIByAFBVV95cUxOaF9EVE9ldmZMRHFiajZiOWljak4xekw1TWJqTjNFTDRhTG9qTTl2MHlNNlhUUkQtSkNfTzBIMVBOTlBBdEg0ZFFidEZqenVDYXJIbWZVQXZ1RzYzY0tnejRZQkstTERVSWYtSzlNUG52TjlIVzlrdmFIT3piRjN0am50bGZxNXh3ZmUtU2Z4YXBldkZkOVFXLVVpbjN5ZDRrTG1KaVcwNU4yRWROU1htLTVxTkQ4SWIyRE1TM3JlOTY3SkFxZTIxbw?oc=5",
+        "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - The Financial Express",
+        "snippet": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;The Financial Express",
+        "publishedAt": "2027-01-01T11:58:30.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_6",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZjRnU09yN0hRNEx3REpFTVotcWI0Rkh2czJ4QlpwQUgyVE44OFhqOTJwNHhPRkN0dHhnbXVhaGZpd1R6LUpEWmlOYXBRMlpFVkQwU3VNNkNyV1BmLTNmcE9JYkxCSXh4bC1NWFlpT3FmZ2NTbU5XTlpqVjROZ3hNRGQ4SWYxX3RpYmxYOXFwcUg1aWlaeFBzRVFtUXkwdlVxeHdOX29KZW5lTWFnd3VjdmhrQ1hXdGhYSy1sREZIRlpIQdIByAFBVV95cUxOaF9EVE9ldmZMRHFiajZiOWljak4xekw1TWJqTjNFTDRhTG9qTTl2MHlNNlhUUkQtSkNfTzBIMVBOTlBBdEg0ZFFidEZqenVDYXJIbWZVQXZ1RzYzY0tnejRZQkstTERVSWYtSzlNUG52TjlIVzlrdmFIT3piRjN0am50bGZxNXh3ZmUtU2Z4YXBldkZkOVFXLVVpbjN5ZDRrTG1KaVcwNU4yRWROU1htLTVxTkQ4SWIyRE1TM3JlOTY3SkFxZTIxbw?oc=5",
+    "publishedAt": "2027-01-01T11:58:30.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 85,
+    "confidenceScore": 86,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_6"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_6"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"raises Rs 444 crore\" and the company name occur in the same headline sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_6_funding_12",
+    "signalType": "funding",
+    "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - The Financial Express",
+    "description": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;The Financial Express",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_6",
+        "sourceId": "rss_6",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZjRnU09yN0hRNEx3REpFTVotcWI0Rkh2czJ4QlpwQUgyVE44OFhqOTJwNHhPRkN0dHhnbXVhaGZpd1R6LUpEWmlOYXBRMlpFVkQwU3VNNkNyV1BmLTNmcE9JYkxCSXh4bC1NWFlpT3FmZ2NTbU5XTlpqVjROZ3hNRGQ4SWYxX3RpYmxYOXFwcUg1aWlaeFBzRVFtUXkwdlVxeHdOX29KZW5lTWFnd3VjdmhrQ1hXdGhYSy1sREZIRlpIQdIByAFBVV95cUxOaF9EVE9ldmZMRHFiajZiOWljak4xekw1TWJqTjNFTDRhTG9qTTl2MHlNNlhUUkQtSkNfTzBIMVBOTlBBdEg0ZFFidEZqenVDYXJIbWZVQXZ1RzYzY0tnejRZQkstTERVSWYtSzlNUG52TjlIVzlrdmFIT3piRjN0am50bGZxNXh3ZmUtU2Z4YXBldkZkOVFXLVVpbjN5ZDRrTG1KaVcwNU4yRWROU1htLTVxTkQ4SWIyRE1TM3JlOTY3SkFxZTIxbw?oc=5",
+        "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - The Financial Express",
+        "snippet": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;The Financial Express",
+        "publishedAt": "2027-01-01T11:58:30.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_6",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZjRnU09yN0hRNEx3REpFTVotcWI0Rkh2czJ4QlpwQUgyVE44OFhqOTJwNHhPRkN0dHhnbXVhaGZpd1R6LUpEWmlOYXBRMlpFVkQwU3VNNkNyV1BmLTNmcE9JYkxCSXh4bC1NWFlpT3FmZ2NTbU5XTlpqVjROZ3hNRGQ4SWYxX3RpYmxYOXFwcUg1aWlaeFBzRVFtUXkwdlVxeHdOX29KZW5lTWFnd3VjdmhrQ1hXdGhYSy1sREZIRlpIQdIByAFBVV95cUxOaF9EVE9ldmZMRHFiajZiOWljak4xekw1TWJqTjNFTDRhTG9qTTl2MHlNNlhUUkQtSkNfTzBIMVBOTlBBdEg0ZFFidEZqenVDYXJIbWZVQXZ1RzYzY0tnejRZQkstTERVSWYtSzlNUG52TjlIVzlrdmFIT3piRjN0am50bGZxNXh3ZmUtU2Z4YXBldkZkOVFXLVVpbjN5ZDRrTG1KaVcwNU4yRWROU1htLTVxTkQ4SWIyRE1TM3JlOTY3SkFxZTIxbw?oc=5",
+    "publishedAt": "2027-01-01T11:58:30.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_6"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_6"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"raises Rs 444 crore\" and the company name occur in the same description sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_7_funding_13",
+    "signalType": "funding",
+    "title": "Zepto IPO: ₹444-Crore Fundraise Could Cut Fresh Issue to ₹7,566 Crore; Profitability in Focus - NiftyTrader",
+    "description": "Zepto IPO: ₹444-Crore Fundraise Could Cut Fresh Issue to ₹7,566 Crore; Profitability in Focus&nbsp;&nbsp;NiftyTrader",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_7",
+        "sourceId": "rss_7",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1nMmhTbHFBNDhLNW8tUTIxWlRRTGxWTG9IMmpBMDczSnhmcEE1X1JoT19DelRlNEhMclpOOFYzSE5sSjVqdEhlZkNkZDR1c0pTSFJmdFZhc3VSVUZaOXNMWEdZT2FhMWJvbV8xUUhLUEhvTE1ockhHY2lLZWlIZw?oc=5",
+        "title": "Zepto IPO: ₹444-Crore Fundraise Could Cut Fresh Issue to ₹7,566 Crore; Profitability in Focus - NiftyTrader",
+        "snippet": "Zepto IPO: ₹444-Crore Fundraise Could Cut Fresh Issue to ₹7,566 Crore; Profitability in Focus&nbsp;&nbsp;NiftyTrader",
+        "publishedAt": "2027-01-01T06:06:55.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_7",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1nMmhTbHFBNDhLNW8tUTIxWlRRTGxWTG9IMmpBMDczSnhmcEE1X1JoT19DelRlNEhMclpOOFYzSE5sSjVqdEhlZkNkZDR1c0pTSFJmdFZhc3VSVUZaOXNMWEdZT2FhMWJvbV8xUUhLUEhvTE1ockhHY2lLZWlIZw?oc=5",
+    "publishedAt": "2027-01-01T06:06:55.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 85,
+    "confidenceScore": 86,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_7"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_7"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"₹444-Crore Fundraise\" and the company name occur in the same headline sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_9_funding_14",
+    "signalType": "funding",
+    "title": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement - Inc42",
+    "description": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement&nbsp;&nbsp;Inc42",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_9",
+        "sourceId": "rss_9",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc2F6aGJfczZvV1R3cEhsb2dPQmdod0xCTFlKdFZXM2pCb2JLS3B3VWRtNlJ6R3BwOG5OaVhRa3VMTkdjdldYZlZ2ZkNpbWIxdUpfRjVBc2c4ZkFlb2ZzMGVnd0g1RGxDXzM1TG1JZUpfc1pYaGpKbFVDU1ZObThydTcyT0NlMTkxM1VPekh6ckxYQXM?oc=5",
+        "title": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement - Inc42",
+        "snippet": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement&nbsp;&nbsp;Inc42",
+        "publishedAt": "2027-01-01T15:36:39.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_9",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc2F6aGJfczZvV1R3cEhsb2dPQmdod0xCTFlKdFZXM2pCb2JLS3B3VWRtNlJ6R3BwOG5OaVhRa3VMTkdjdldYZlZ2ZkNpbWIxdUpfRjVBc2c4ZkFlb2ZzMGVnd0g1RGxDXzM1TG1JZUpfc1pYaGpKbFVDU1ZObThydTcyT0NlMTkxM1VPekh6ckxYQXM?oc=5",
+    "publishedAt": "2027-01-01T15:36:39.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 85,
+    "confidenceScore": 86,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_9"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_9"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"Raises ₹444 Cr\" and the company name occur in the same headline sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_9_funding_15",
+    "signalType": "funding",
+    "title": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement - Inc42",
+    "description": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement&nbsp;&nbsp;Inc42",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_9",
+        "sourceId": "rss_9",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc2F6aGJfczZvV1R3cEhsb2dPQmdod0xCTFlKdFZXM2pCb2JLS3B3VWRtNlJ6R3BwOG5OaVhRa3VMTkdjdldYZlZ2ZkNpbWIxdUpfRjVBc2c4ZkFlb2ZzMGVnd0g1RGxDXzM1TG1JZUpfc1pYaGpKbFVDU1ZObThydTcyT0NlMTkxM1VPekh6ckxYQXM?oc=5",
+        "title": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement - Inc42",
+        "snippet": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement&nbsp;&nbsp;Inc42",
+        "publishedAt": "2027-01-01T15:36:39.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_9",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc2F6aGJfczZvV1R3cEhsb2dPQmdod0xCTFlKdFZXM2pCb2JLS3B3VWRtNlJ6R3BwOG5OaVhRa3VMTkdjdldYZlZ2ZkNpbWIxdUpfRjVBc2c4ZkFlb2ZzMGVnd0g1RGxDXzM1TG1JZUpfc1pYaGpKbFVDU1ZObThydTcyT0NlMTkxM1VPekh6ckxYQXM?oc=5",
+    "publishedAt": "2027-01-01T15:36:39.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_9"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_9"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"Raises ₹444 Cr\" and the company name occur in the same description sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_10_funding_16",
+    "signalType": "funding",
+    "title": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement - TradingView",
+    "description": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement&nbsp;&nbsp;TradingView",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_10",
+        "sourceId": "rss_10",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVjk2NkIzREdpTUJtREhXU2RQb0ZVS2Z5eWZoWmFTWGJnd3BudnFsTzdXYWJybE9ZMnpSQWtjaXFNWHdFVWFhckkxbWh2S0VDVW43dkMtME5DbjhuYUxXaDE1UjhEUkdLXzZBdkRCM2JEZFhuZHhHZjA4TTRrVm1TU0o2eUQ3UGVZaEcyVHBKQlM3c2Q1OHJ4WENkN09zbUxOZUJsa3U1NW04dw?oc=5",
+        "title": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement - TradingView",
+        "snippet": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement&nbsp;&nbsp;TradingView",
+        "publishedAt": "2027-01-01T13:31:54.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_10",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVjk2NkIzREdpTUJtREhXU2RQb0ZVS2Z5eWZoWmFTWGJnd3BudnFsTzdXYWJybE9ZMnpSQWtjaXFNWHdFVWFhckkxbWh2S0VDVW43dkMtME5DbjhuYUxXaDE1UjhEUkdLXzZBdkRCM2JEZFhuZHhHZjA4TTRrVm1TU0o2eUQ3UGVZaEcyVHBKQlM3c2Q1OHJ4WENkN09zbUxOZUJsa3U1NW04dw?oc=5",
+    "publishedAt": "2027-01-01T13:31:54.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 85,
+    "confidenceScore": 86,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_10"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_10"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"Raises Rs 444 Cr\" and the company name occur in the same headline sentence.",
+    "isStale": false
+  },
+  {
+    "signalId": "signal_finding_rss_10_funding_17",
+    "signalType": "funding",
+    "title": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement - TradingView",
+    "description": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement&nbsp;&nbsp;TradingView",
+    "companyName": "Zepto",
+    "evidence": [
+      {
+        "findingId": "finding_rss_10",
+        "sourceId": "rss_10",
+        "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVjk2NkIzREdpTUJtREhXU2RQb0ZVS2Z5eWZoWmFTWGJnd3BudnFsTzdXYWJybE9ZMnpSQWtjaXFNWHdFVWFhckkxbWh2S0VDVW43dkMtME5DbjhuYUxXaDE1UjhEUkdLXzZBdkRCM2JEZFhuZHhHZjA4TTRrVm1TU0o2eUQ3UGVZaEcyVHBKQlM3c2Q1OHJ4WENkN09zbUxOZUJsa3U1NW04dw?oc=5",
+        "title": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement - TradingView",
+        "snippet": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement&nbsp;&nbsp;TradingView",
+        "publishedAt": "2027-01-01T13:31:54.000Z",
+        "evidenceType": "fact"
+      }
+    ],
+    "sourceId": "rss_10",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVjk2NkIzREdpTUJtREhXU2RQb0ZVS2Z5eWZoWmFTWGJnd3BudnFsTzdXYWJybE9ZMnpSQWtjaXFNWHdFVWFhckkxbWh2S0VDVW43dkMtME5DbjhuYUxXaDE1UjhEUkdLXzZBdkRCM2JEZFhuZHhHZjA4TTRrVm1TU0o2eUQ3UGVZaEcyVHBKQlM3c2Q1OHJ4WENkN09zbUxOZUJsa3U1NW04dw?oc=5",
+    "publishedAt": "2027-01-01T13:31:54.000Z",
+    "detectedAt": "2027-01-01T19:39:31.453Z",
+    "relevanceScore": 72,
+    "confidenceScore": 58,
+    "businessImpact": {
+      "statement": "The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.",
+      "classification": "inference",
+      "reasoning": "This is a possible implication of the reported funding event; it is not stated as a verified company fact.",
+      "evidenceIds": [
+        "finding_rss_10"
+      ]
+    },
+    "recommendedOpportunity": {
+      "statement": "A human could ask whether the reported funding changes near-term investment priorities.",
+      "classification": "inference",
+      "reasoning": "This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.",
+      "evidenceIds": [
+        "finding_rss_10"
+      ]
+    },
+    "classificationReason": "Classified as funding because the explicit event phrase \"Raises Rs 444 Cr\" and the company name occur in the same description sentence.",
+    "isStale": false
+  }
+]

@@ -23,6 +23,18 @@ interface SignalRule {
   opportunity: string;
 }
 
+const AMOUNT = String.raw`(?:(?:[$€£₹]|rs\.?|inr|usd)\s*)?\d[\d,.]*[\s-]*(?:million|billion|mn|bn|crores?|cr|lakhs?|m|b)\b`;
+const ROUND = String.raw`(?:funding|investment(?!\s+(?:targets?|plans?|limits?|outlook|guidance|fees?))|capital(?!\s+expenditure)|pre-ipo\s+(?:placement|round)|series\s+[a-f]\b)`;
+// Amounts need a scale unit, so "raises growth concerns" and "raises Rs 10 handling fee" are not funding.
+const FUNDING_PATTERN = new RegExp([
+  String.raw`\brais(?:es|ed)\s+(?:(?:over|about|around|nearly|almost|up to|more than|another|an additional|a fresh|fresh)\s+)?${AMOUNT}`,
+  String.raw`\b(?:rais(?:es|ed)|secur(?:es|ed)|bags|bagged|clos(?:es|ed)|receiv(?:es|ed)|complet(?:es|ed))\s+(?:(?!(?:orders?|contracts?|deals?|concerns?|questions?|fears?|doubts?|stake)\b)\S+\s+){0,7}?${ROUND}`,
+  String.raw`${AMOUNT}[\s-]*(?:fundraise|fundraising)\b`,
+  String.raw`\b(?:funding round|funding secured|pre-ipo (?:placement|round)|series\s+[a-f])\b`,
+].join('|'), 'gi');
+/** The company is an investor, a bystander or only planning to raise; or a person or investor is the one raising. */
+const NOT_FUNDED = /\b(?:leads?|led|invests?|invested|joins?|joined|participates?|participated|backs|investors?|backers?|founders?|co-founders?|plans?|planning|eyes|seeks?|considers?|mulls|talks|may|could|not|denies|fails?|cancels?|cancelled|postpones?|postponed|defers?|scraps?|shelves|before|ahead of)\b/i;
+
 const SIGNAL_RULES: SignalRule[] = [
   {
     type: 'acquisition',
@@ -32,7 +44,7 @@ const SIGNAL_RULES: SignalRule[] = [
   },
   {
     type: 'funding',
-    eventPattern: /\b(?:funding round|secures? funding|funding secured|raises?\s+(?:[$€£₹]|rs\.?\s*)?\d[\d,.]*(?:\s*(?:million|billion|mn|bn|crore|lakh))?|raised\s+(?:[$€£₹]|rs\.?\s*)?\d[\d,.]*(?:\s*(?:million|billion|mn|bn|crore|lakh))?|series\s+[a-f]\b|raised capital)\b/gi,
+    eventPattern: FUNDING_PATTERN,
     impact: 'The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.',
     opportunity: 'A human could ask whether the reported funding changes near-term investment priorities.',
   },
@@ -89,19 +101,13 @@ const SIGNAL_RULES: SignalRule[] = [
 const normaliseText = (value: string): string =>
   value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+/** Parsed without the URL global: n8n's Code node sandbox does not provide it, so every source looked invalid. */
 function canonicalUrl(value: string): string | null {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
-    url.hash = '';
-    for (const key of [...url.searchParams.keys()]) {
-      if (/^(utm_.+|gclid|fbclid)$/i.test(key)) url.searchParams.delete(key);
-    }
-    url.pathname = url.pathname.replace(/\/+$/, '') || '/';
-    return url.toString().replace(/\/$/, '').toLowerCase();
-  } catch {
-    return null;
-  }
+  const match = value.trim().match(/^(https?):\/\/([a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?)(\/[^\s?#]*)?(?:\?([^\s#]*))?(?:#\S*)?$/i);
+  if (!match) return null;
+  const [, protocol, host, path = '', query = ''] = match;
+  const kept = query.split('&').filter((part) => part && !/^(?:utm_[^=]+|gclid|fbclid)(?:=|$)/i.test(part));
+  return `${protocol}://${host}${path.replace(/\/+$/, '')}${kept.length ? `?${kept.join('&')}` : ''}`.toLowerCase();
 }
 
 function containsCompany(text: string, companyName: string): boolean {
@@ -162,7 +168,6 @@ export function extractBusinessSignals(input: SignalExtractionInput): SignalExtr
   const extractedAt = input.detectedAt ?? new Date().toISOString();
   const companyName = input.companyName.trim();
   const sourcesById = new Map(input.sources.map((source) => [source.sourceId, source]));
-  const seenFindingTitles = new Set<string>();
   const seenEvents = new Set<string>();
   const signals: BusinessSignal[] = [];
 
@@ -194,9 +199,6 @@ export function extractBusinessSignals(input: SignalExtractionInput): SignalExtr
     const title = finding.title.trim();
     const snippet = finding.snippet.trim();
     if (!title && !snippet) continue;
-
-    const titleKey = normaliseText(title);
-    if (titleKey && seenFindingTitles.has(titleKey)) continue;
 
     const matches = removeOverlappingMatches([
       ...findEventMatches(title, companyName, 'title'),
@@ -251,20 +253,150 @@ export function extractBusinessSignals(input: SignalExtractionInput): SignalExtr
       emittedForFinding.add(eventInFindingKey);
       seenEvents.add(eventKey);
     }
+  }
 
-    if (matches.length && titleKey) seenFindingTitles.add(titleKey);
+  const events = mergeRepeatedEvents(signals);
+  return {
+    status: events.length
+      ? input.researchStatus === 'partial' ? 'partial' : 'completed'
+      : 'empty',
+    signals: events,
+    extractedAt,
+    message: events.length
+      ? `Extracted ${events.length} evidence-backed business signal${events.length === 1 ? '' : 's'}.`
+      : 'No findings met the company-association and concrete-event evidence requirements.',
+  };
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const UNIT_VALUE: Record<string, number> = { lakh: 1e5, million: 1e6, mn: 1e6, m: 1e6, crore: 1e7, cr: 1e7, billion: 1e9, bn: 1e9, b: 1e9 };
+/** Words that describe the kind of event rather than identify which one it is. */
+const GENERIC_EVENT_WORDS = new Set(`a an and the of in into on at by for from to with its it is has have as new more over
+  firm company startup business ltd limited pvt private inc technologies report reported say said announce announced
+  acquire acquired acquisition merger merge launch launched unveil unveiled introduce introduced roll rolled out product service platform app solution offering model feature line
+  appoint appointed name named step down resign join expand expansion open opened facility warehouse gateway hub office center market region
+  hire hiring recruit recruiting recruitment plan add create job employee people worker staff partner partnership strategic alliance collaborate initiative enter segment
+  adopt deploy implement implementation migrate technology system`.split(/\s+/));
+
+interface EventIdentity {
+  amount?: { value: number; currency: string };
+  /** Funding stage, e.g. "series b" or "pre-ipo". */
+  stage?: string;
+  /** Identifying words of the event subject: the acquired company, appointee, place, product or headcount. */
+  subject: Set<string>;
+  wording: string;
+  publishedTime: number;
+}
+
+function parseAmount(text: string): EventIdentity['amount'] {
+  const match = text.match(/([$€£₹]|\b(?:rs\.?|inr|usd)(?=\s*\d))?\s*(\d[\d,]*(?:\.\d+)?)[\s-]*(million|billion|mn|bn|crore|cr|lakh|m|b)s?\b/i);
+  if (!match) return undefined;
+  const symbol = (match[1] ?? '').toLowerCase().replace('.', '');
+  const currency = ['₹', 'rs', 'inr'].includes(symbol) ? 'INR' : ['$', 'usd'].includes(symbol) ? 'USD' : symbol;
+  return { value: Number(match[2].replace(/,/g, '')) * UNIT_VALUE[match[3].toLowerCase()], currency };
+}
+
+function identifyingWords(text: string, companyName: string): Set<string> {
+  const company = new Set(normaliseText(companyName).split(' '));
+  const words = text.toLowerCase().match(/\d[\d,.]*\d|[\p{L}\p{N}]+/gu) ?? [];
+  return new Set(words
+    .filter((word) => !company.has(word))
+    .map((word) => (/^\d/.test(word) ? word.replace(/,/g, '') : word.length > 3 ? word.replace(/(?<!s)s$/, '') : word))
+    .filter((word) => word.length > 1 && !GENERIC_EVENT_WORDS.has(word)));
+}
+
+function identifyEvent(signal: BusinessSignal): EventIdentity {
+  const phrase = signal.classificationReason.match(/event phrase "([\s\S]+?)" and the company/)?.[1] ?? '';
+  const inHeadline = signal.classificationReason.includes('headline sentence');
+  // Google News titles end in " - Publisher", which is not part of the event.
+  const text = inHeadline ? signal.title.replace(/\s+-\s+[^-]{1,60}$/, '') : signal.description;
+  const sentence = sentenceSegments(text).find((part) => part.includes(phrase)) ?? phrase;
+  const start = sentence.indexOf(phrase);
+  const type = signal.signalType;
+
+  // The subject normally follows the event verb; people and problems may also come before it.
+  const before = type === 'leadership-change' || type === 'operational-challenge' ? sentence.slice(0, start) : '';
+  const asideStarts = ['acquisition', 'partnership', 'leadership-change', 'hiring'].includes(type)
+    ? /[,:]|\s(?:as|to|amid|after|following|while|ahead of)\s|\sfor\s(?=[$€£₹]|rs)/i
+    : /[,:]|\s(?:amid|after|following|while|ahead of)\s/i;
+  const subject = identifyingWords(`${before} ${phrase}`, signal.companyName);
+  for (const clause of sentence.slice(start + phrase.length).split(asideStarts)) {
+    const words = identifyingWords(clause, signal.companyName);
+    words.forEach((word) => subject.add(word));
+    // Keep only the clause naming the subject; later ones are commentary that varies by publisher.
+    if (subject.size) break;
   }
 
   return {
-    status: signals.length
-      ? input.researchStatus === 'partial' ? 'partial' : 'completed'
-      : 'empty',
-    signals,
-    extractedAt,
-    message: signals.length
-      ? `Extracted ${signals.length} evidence-backed business signal${signals.length === 1 ? '' : 's'}.`
-      : 'No findings met the company-association and concrete-event evidence requirements.',
+    amount: type === 'funding' ? parseAmount(phrase) : undefined,
+    stage: type === 'funding' ? sentence.match(/\b(?:series\s+[a-f]\b|pre-ipo)/i)?.[0].toLowerCase().replace(/\s+/g, ' ') : undefined,
+    subject,
+    wording: sentence.toLowerCase().replace(/\s+/g, ' ').trim(),
+    publishedTime: Date.parse(signal.publishedAt ?? ''),
   };
+}
+
+/** True only when there is positive evidence that two reports describe the same event. */
+function isSameEvent(left: { signal: BusinessSignal; event: EventIdentity }, right: { signal: BusinessSignal; event: EventIdentity }): boolean {
+  if (left.signal.signalType !== right.signal.signalType) return false;
+  if (normaliseText(left.signal.companyName) !== normaliseText(right.signal.companyName)) return false;
+  const sameFinding = left.signal.evidence[0].findingId === right.signal.evidence[0].findingId;
+  const daysApart = Math.abs(left.event.publishedTime - right.event.publishedTime) / DAY_MS;
+  if (daysApart > 14) return false;
+  if (left.event.wording === right.event.wording) return true;
+
+  if (left.signal.signalType === 'funding') {
+    const [a, b] = [left.event, right.event];
+    if (a.stage && b.stage && a.stage !== b.stage) return false;
+    if (a.amount && b.amount) {
+      // 2% covers rounding such as "Rs 444 crore" and "Rs 444.36 Cr". Currencies are never converted.
+      const sameCurrency = !a.amount.currency || !b.amount.currency || a.amount.currency === b.amount.currency;
+      return sameCurrency && Math.abs(a.amount.value - b.amount.value) <= 0.02 * Math.max(a.amount.value, b.amount.value);
+    }
+    return sameFinding || daysApart <= 3;
+  }
+
+  // One report may give less detail, but each naming something the other does not means different events.
+  const [small, large] = [left.event.subject, right.event.subject].sort((a, b) => a.size - b.size);
+  return small.size > 0 && [...small].every((word) => large.has(word));
+}
+
+/** Keeps one canonical signal per event, with every distinct supporting article as evidence. */
+export function mergeRepeatedEvents(signals: BusinessSignal[]): BusinessSignal[] {
+  const reports = signals.map((signal, index) => ({ signal, index, event: identifyEvent(signal) }));
+  const detail = ({ event }: (typeof reports)[number]) => (event.amount ? 2 : 0) + (event.stage ? 1 : 0) + event.subject.size;
+  const groups: Array<typeof reports> = [];
+
+  // The most detailed reports form groups first. A vague one that fits several events stays separate.
+  for (const report of [...reports].sort((a, b) =>
+    Number(Boolean(b.event.amount)) - Number(Boolean(a.event.amount)) || detail(b) - detail(a) || a.index - b.index)) {
+    const matching = groups.filter((group) => group.every((member) => isSameEvent(member, report)));
+    if (matching.length === 1) matching[0].push(report);
+    else groups.push([report]);
+  }
+
+  const strength = ({ signal }: (typeof reports)[number]) => signal.confidenceScore + signal.relevanceScore;
+  const companyLeads = ({ signal }: (typeof reports)[number]) => Number(normaliseText(signal.title).startsWith(normaliseText(signal.companyName)));
+  return groups
+    .map((group) => [...group].sort((a, b) => a.index - b.index))
+    .sort((a, b) => a[0].index - b[0].index)
+    .map((group) => {
+      const canonical = [...group].sort((a, b) => strength(b) - strength(a) || companyLeads(b) - companyLeads(a) || a.index - b.index)[0].signal;
+      const seen = new Set<string>();
+      const evidence = [canonical, ...group.map(({ signal }) => signal)].flatMap((signal) => signal.evidence).filter((item) => {
+        const url = canonicalUrl(item.sourceUrl) ?? item.sourceUrl;
+        if (seen.has(item.findingId) || seen.has(url)) return false;
+        seen.add(item.findingId).add(url);
+        return true;
+      });
+      const evidenceIds = evidence.map((item) => item.findingId);
+      return {
+        ...canonical,
+        evidence,
+        businessImpact: { ...canonical.businessImpact, evidenceIds },
+        recommendedOpportunity: { ...canonical.recommendedOpportunity, evidenceIds },
+      };
+    });
 }
 
 interface EventMatch {
@@ -286,7 +418,8 @@ function companySubjectPattern(companyName: string): RegExp | null {
 }
 
 function sentenceSegments(value: string): string[] {
-  return value.split(/(?<=[.!?;])\s+|[\r\n]+/).map((part) => part.trim()).filter(Boolean);
+  // Google News joins several headlines with non-breaking spaces; "Rs. 444" and "Pvt. Ltd." are not sentence ends.
+  return value.split(/(?<=[.!?;])(?<!\b(?:rs|pvt|ltd|inc|co)\.)\s+|[\r\n]+|(?:&nbsp;|\u00a0)+|\s+\|\s+/i).map((part) => part.trim()).filter(Boolean);
 }
 
 function companyPrecedesEvent(sentence: string, companyName: string, eventIndex: number): boolean {
@@ -305,6 +438,21 @@ function companyPrecedesEvent(sentence: string, companyName: string, eventIndex:
   return true;
 }
 
+/** Rejects funding whose nearest grammatical subject is another organisation or person. */
+function fundingBelongsToCompany(sentence: string, companyName: string, eventIndex: number): boolean {
+  const pattern = companySubjectPattern(companyName);
+  const company = pattern ? [...sentence.slice(0, eventIndex).matchAll(pattern)].at(-1) : undefined;
+  if (!company || company.index === undefined) return false;
+  const gap = sentence.slice(company.index + company[0].length, eventIndex);
+  if (NOT_FUNDED.test(gap)) return false;
+  // "Swiggy falls as Zepto raises ..."
+  if (/\b(?:[Aa]fter|[Aa]mid|[Aa]s|[Ff]ollowing|[Ww]hen|[Ss]ince|[Bb]ecause)\s+\p{Lu}/u.test(gap)) return false;
+  // "Swiggy Shares Fall, Zepto Raises ..."
+  if (/[,:–—]\s*\p{Lu}[\p{L}\d]*(?:\s+\p{Lu}[\p{L}\d]*)?\s+$/u.test(gap)) return false;
+  // "Swiggy slips and Zepto raises ..." (but "Shadowfax Technologies raises ..." is the company itself)
+  return !(/(?:^|\s)\p{Ll}/u.test(gap) && /\s\p{Lu}[\p{L}\d]*\s+$/u.test(gap));
+}
+
 function findEventMatches(text: string, companyName: string, field: 'title' | 'description'): EventMatch[] {
   const matches: EventMatch[] = [];
 
@@ -313,6 +461,7 @@ function findEventMatches(text: string, companyName: string, field: 'title' | 'd
       for (const match of sentence.matchAll(rule.eventPattern)) {
         const index = match.index ?? -1;
         if (index < 0 || !companyPrecedesEvent(sentence, companyName, index)) continue;
+        if (rule.type === 'funding' && !fundingBelongsToCompany(sentence, companyName, index)) continue;
         const candidate: EventMatch = {
           rule,
           phrase: match[0],

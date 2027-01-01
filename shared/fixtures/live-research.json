@@ -1,0 +1,674 @@
+{
+  "zepto": {
+    "companyName": "Zepto",
+    "collectedAt": "2027-01-01T19:37:18.545Z",
+    "findings": [
+      {
+        "findingId": "finding_rss_1",
+        "sourceId": "rss_1",
+        "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+        "snippet": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation&nbsp;&nbsp;The Times of IndiaQcom firm Zepto raises ₹444 crore in first tranche of pre-IPO placement&nbsp;&nbsp;Business StandardZepto secures Rs 444 crore in pre-listing funding, Glade Brook leads investment&nbsp;&nbsp;Telegraph IndiaSwiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;InshortsZepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue&nbsp;&nbsp;",
+        "publishedAt": "2027-01-01T06:08:00.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_2",
+        "sourceId": "rss_2",
+        "title": "Maharashtra FDA suspends licences of 39 food establishments; Burger King, Zepto, Blinkit outlets among those facing action in Mumbai - The Hindu",
+        "snippet": "Maharashtra FDA suspends licences of 39 food establishments; Burger King, Zepto, Blinkit outlets among those facing action in Mumbai&nbsp;&nbsp;The Hindu",
+        "publishedAt": "2026-12-31T07:32:23.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_3",
+        "sourceId": "rss_3",
+        "title": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO - Kotak Neo",
+        "snippet": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO&nbsp;&nbsp;Kotak Neo",
+        "publishedAt": "2027-01-01T08:44:03.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_4",
+        "sourceId": "rss_4",
+        "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - Moneycontrol.com",
+        "snippet": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink&nbsp;&nbsp;Moneycontrol.com",
+        "publishedAt": "2027-01-01T03:13:58.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_5",
+        "sourceId": "rss_5",
+        "title": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement - BW Disrupt",
+        "snippet": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement&nbsp;&nbsp;BW Disrupt",
+        "publishedAt": "2027-01-01T10:35:51.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_6",
+        "sourceId": "rss_6",
+        "title": "Zepto IPO: ₹444-Crore Fundraise Could Cut Fresh Issue to ₹7,566 Crore; Profitability in Focus - NiftyTrader",
+        "snippet": "Zepto IPO: ₹444-Crore Fundraise Could Cut Fresh Issue to ₹7,566 Crore; Profitability in Focus&nbsp;&nbsp;NiftyTrader",
+        "publishedAt": "2027-01-01T06:06:55.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_7",
+        "sourceId": "rss_7",
+        "title": "Paying Hidden Charges? Ola, Zepto Among 9 Apps Fined For 'Dark Patterns' - NDTV",
+        "snippet": "Paying Hidden Charges? Ola, Zepto Among 9 Apps Fined For 'Dark Patterns'&nbsp;&nbsp;NDTV",
+        "publishedAt": "2026-12-30T03:04:26.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_8",
+        "sourceId": "rss_8",
+        "title": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement - Inc42",
+        "snippet": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement&nbsp;&nbsp;Inc42",
+        "publishedAt": "2027-01-01T15:36:39.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_9",
+        "sourceId": "rss_9",
+        "title": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement - TradingView",
+        "snippet": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement&nbsp;&nbsp;TradingView",
+        "publishedAt": "2027-01-01T13:31:54.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_10",
+        "sourceId": "rss_10",
+        "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue size to shrink - Free Press Kashmir",
+        "snippet": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue size to shrink&nbsp;&nbsp;Free Press Kashmir",
+        "publishedAt": "2027-01-01T11:50:53.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "rss_1",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxONUpBNG1sVkU2YnlJeTByR2RGSVRCcng3X0dXNHBWQVhlZUZiVUNfUVYzcTQwbGJlSjVCMVVxcHktcm1xZFZ4V29JbS1Ga1R2dzBEb1N6QTRudlQtOE9iNmsxX2xaWDdrTlNwRzMxTVlybWVxNHN5X0ZYXzR4VlpTbngyUXdibkhWX3pJOVZpTDY3VjB3TzV1OTBXbUNNUElGVkRIMFJmLXVTellWYng2dTdwZ0lKTEUya3NGVUg3MVNya21rY2czbi1weGNBaXNmeDJZRzJnTnJNSXBZSkx5N9IB5gFBVV95cUxQWk8tNENMMHc5eXFaWmU5UTB1ak9HNzdxeGhnSWkzVzU0TWpvbEZ3SGpMSVduNEd0VmUtN0pVTUhwdmhkeGhtN1JkNElDVDlSWlZ5VGU0UVp1VWhEZ01JUF81NVNSZG9CQXVSczJGemdVVVRTTUdURVk3Q3JYMUJRT0doMUNwLWhabFFnZWRUb2pwYllRVUg4YmV1MGpBeHdkdHJUazVQTUltSEhnREpBSWtPMkpkdEdEeFp5dGJTLWw0bTVRNkpKR2pGTHIzNW9pdG1MWEpnZFFsc2VxUG4xa2ZvcGFVUQ?oc=5",
+        "title": "Zepto raises Rs 444 cr in pre-IPO round at 19% lower valuation - The Times of India",
+        "sourceType": "google-news-rss",
+        "publisher": "The Times of India",
+        "publishedAt": "2027-01-01T06:08:00.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_2",
+        "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQWUlKT29ZRzdMS3N6Ym1Bb094OUpSU20xRnptb0N5aldKc0hjV0g1Y3h6cWkxU1lTVGlmZm5wV1ZJVFQ2SWk5UXZVNGlnWTV1bmgtWHlad1AzLV9XNndwc3Z6dXJxSnNUcTFXN0xlUDlHcmVSUkFVeVZGcHh2WmVFOGRLR2Z1X2QyWW9vdW1XLTVNRGpOSVF1X2k5cGZDTUtqVkJmNDRBTWlTVmxSYndzU2psZUUyVHdIMHJWa0h3WlNtem84YzMxdFNpb3J3Zmd3NXl1a3JHdDFOYzVuaEE1RktjVS04RDdRWWFUdUx5U0pSbzNKNF9Ra0Vvem04dEV1SVBBQU44ak9PLWUzX1BtYWZud3IwNXpyOW9mNXlUcjAyOGdGdGJN0gGuAkFVX3lxTE1ORWZyUlVteHpVUjJpWWViaWlDdmZ1VVFuNmxfWGs0NDhLRmo3MVRjX3VvdmwtOTJLRTJZSjZmLWVLSy1oek9LYlBrd1dOdERlMzVDYWNma0g0VVp6MHVWd1JXbkQ3QW1PUFluWjBkWTZJcGV6WHhRczRmazZabFdIcVRnMVlKOThWRTFST2hzM1lNQU9CYUNrU2VPR0dPZ0d2cWlBTHNpOUdfWlk1ZmtPZnI4M1ZtSXlybThjb3BBRm56X3huazdYR29kNGNUaEpOU1Z2SVgzck5sRjN0b0RSVDdMTmQ2UGJhQnNHODVHbV9uY3BuRlhTRzRYLTdGUE9wUnI3OGdHWWNVUjhJcGQzbmxEU3IxeHV6OXlFNHpLSUJRX0lySXRmVDBnaTB3?oc=5",
+        "title": "Maharashtra FDA suspends licences of 39 food establishments; Burger King, Zepto, Blinkit outlets among those facing action in Mumbai - The Hindu",
+        "sourceType": "google-news-rss",
+        "publisher": "The Hindu",
+        "publishedAt": "2026-12-31T07:32:23.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_3",
+        "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWnpwZ0puOFpLeFpxeGR1dHhZaXlzQjI3NW5aMlBkSHZpUHkwaVhNTVlQNThiYlRTQWdUMzA5M245a0U1bDcyU2RXZmVHaDVVem83elBkN3NYWXlnc2xhLVV2NjkxWEpYczFOUEYtaXZlSDN1Zzl3VE1PLVgxVkxIb0xzVlVIWGF1YXYtNS1Id3FZcE5EOHRoQTM5R1NSZnlJLU1PV0hDOGJYc3AzZEpHQkdGRVpKc3BBdzdpYVNKV3IxUWd4cjRZTVJiZ1dQV1o2MW00RFJrUXA1dWgtSTNXdlpva1JBa0V2S0JpV3hMZlRucUlR?oc=5",
+        "title": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO - Kotak Neo",
+        "sourceType": "google-news-rss",
+        "publisher": "Kotak Neo",
+        "publishedAt": "2027-01-01T08:44:03.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_4",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSl9EUTdqVTd2aVhuWTEzcGIxeWpJZzNuZXVkZXlOc0M2ZkRlWU1UV2xhaFJfaXU1TmtEQWVRSTZQMEdXRFVjU3VCTGJlYjBCSXBuR1lPVXZadDhEM01yUndxUzNVN3c3eU45WU02WThKc09lM3ZpMDByMFBqNXVkNVlpV0xuemRIMEhXdF9zRTBWMV9IZTBGaEI2MU1iVHhXTXhLYjdKM0tNa3FLV090U2FJZ3BrOEFibC1XWVNKWWRHMVBKQkc0bdIBzgFBVV95cUxPVGhzNF9YWTFCckUtZTZmcVJFWmhKZlNYeU11M214c3dLRGJWc2JBQ0ZELXhzRkR4M3l5RUhuTk9lSU5kQ3VPUFdyWWFJSHp3dm5PMVNtQUtVaDQtc3dBU1I5blpEMDR2V2EzZ0pVT3FocG1RNW9QbFM4X1kxTnJkQnN3SUYyQnhXSGlBUUh2UXlISlRBbWdZQURzeGM2U0xRY0JJbTl3T3hvRkt3SWtPNjFDbmhMU1pDQW11V3hObG5JZWtycTdLNk1NdmU3UQ?oc=5",
+        "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue to shrink - Moneycontrol.com",
+        "sourceType": "google-news-rss",
+        "publisher": "Moneycontrol.com",
+        "publishedAt": "2027-01-01T03:13:58.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_5",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ2RZUllQVVpUNWRGVkNwcC1ka2tWaHVDSUpSZkp4V0Y0TlpYVkFCclhaeFdGekV0OE81TzdCaEJQTGl2RndjZTlWTi1NN2RLcUlma0ZCbGtJRDJ3UjVJYnp0b2dxRFZUOWlhOFR0amVJV1d4dFNsSDJ0dW5SeERMVEhiUEFRbERLeWdjMG5tcE05Tlh1QU54Z1BXQUJ2NzdXejExV2QyZw?oc=5",
+        "title": "Zepto Raises Rs 444.36 Cr In First Tranche Of Pre-IPO Placement - BW Disrupt",
+        "sourceType": "google-news-rss",
+        "publisher": "BW Disrupt",
+        "publishedAt": "2027-01-01T10:35:51.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_6",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1nMmhTbHFBNDhLNW8tUTIxWlRRTGxWTG9IMmpBMDczSnhmcEE1X1JoT19DelRlNEhMclpOOFYzSE5sSjVqdEhlZkNkZDR1c0pTSFJmdFZhc3VSVUZaOXNMWEdZT2FhMWJvbV8xUUhLUEhvTE1ockhHY2lLZWlIZw?oc=5",
+        "title": "Zepto IPO: ₹444-Crore Fundraise Could Cut Fresh Issue to ₹7,566 Crore; Profitability in Focus - NiftyTrader",
+        "sourceType": "google-news-rss",
+        "publisher": "NiftyTrader",
+        "publishedAt": "2027-01-01T06:06:55.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_7",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa3hWbmpOdVF3WjJSUnRXMy1ubHhzU1RQaDRRZkVUaHRHUWZOaHBUSHVjaHZ5RVQ1elB2YVMyYWMwdFl1N0JfU0piNy1aWDRYMUVIdElGNzBnalRJbTY1OVRsTEUzdEZLTmJvOU5XV1V6d01KWV9BaFFoUmlzUFd2NGNmS3RuSWFiNGxmaGlRclFuZEVlaU10alBhTmlKNDlNUUZtOFRvSThpUzBKMDM1X2Nxajg4d3BVelU5b3I3ZmNzQVkwblHSAc4BQVVfeXFMTk1TTl9CMnF1SXQ4VkEybC1aclR1VnUyNS1qZ0tsNkVjcnlIYTkyM2xIU0xac3ZqLVlTRnJhNmlIbzFQaWxWYkxWNklqVzB1T0NmRTZCMVhhT1BWWlJZSFZ0N09nUkxYS2ZFajJGd0xYQjNlUDhXMnJMOEFXN0pMdU9TQjFIbzdmZlZRYmdFb29Hcy1wcDllbzdPYzBxaDd0MWlhdHlTTDZhNTVxeVZtelNxdVFVVHc2MEduWEtZbFJwWnJ4X2VUakZ0NVFKWnc?oc=5",
+        "title": "Paying Hidden Charges? Ola, Zepto Among 9 Apps Fined For 'Dark Patterns' - NDTV",
+        "sourceType": "google-news-rss",
+        "publisher": "NDTV",
+        "publishedAt": "2026-12-30T03:04:26.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_8",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc2F6aGJfczZvV1R3cEhsb2dPQmdod0xCTFlKdFZXM2pCb2JLS3B3VWRtNlJ6R3BwOG5OaVhRa3VMTkdjdldYZlZ2ZkNpbWIxdUpfRjVBc2c4ZkFlb2ZzMGVnd0g1RGxDXzM1TG1JZUpfc1pYaGpKbFVDU1ZObThydTcyT0NlMTkxM1VPekh6ckxYQXM?oc=5",
+        "title": "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement - Inc42",
+        "sourceType": "google-news-rss",
+        "publisher": "Inc42",
+        "publishedAt": "2027-01-01T15:36:39.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_9",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVjk2NkIzREdpTUJtREhXU2RQb0ZVS2Z5eWZoWmFTWGJnd3BudnFsTzdXYWJybE9ZMnpSQWtjaXFNWHdFVWFhckkxbWh2S0VDVW43dkMtME5DbjhuYUxXaDE1UjhEUkdLXzZBdkRCM2JEZFhuZHhHZjA4TTRrVm1TU0o2eUQ3UGVZaEcyVHBKQlM3c2Q1OHJ4WENkN09zbUxOZUJsa3U1NW04dw?oc=5",
+        "title": "Zepto Raises Rs 444 Cr In First Pre-IPO Placement - TradingView",
+        "sourceType": "google-news-rss",
+        "publisher": "TradingView",
+        "publishedAt": "2027-01-01T13:31:54.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_10",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORU0zc3lkYVhyZGZmZmlqUDR0Rm4xOTBPdWRkbDV3SFpZS0NGNUVMRV8wMGhNbmhIYXpObDZtc2p6bDljUXFDaGZFbDBNaVFibGJ2aVRlbVJUVUJRaV9pY2JDYjdNWlhPbUlTX0Q5TVR2LXJRSjJpYkpFTjNZWkdkbHdMQTZIbW5Jc0tRcDdLdV9LT3BISXBaeGY3ell3dy1ORnFlemltLVNaaUlpbEFRM1ZCMHVxd9IBuwFBVV95cUxQV0c3cjlmVGxzZnFxQVQ0T0RnSkxuMHNuNjlfZnY3RzlKZDJlUmxmQkNuVTYwT29FQXNQR3pTYkxDakFUQ3ZfZG5EZzdqaTNIVFNFMHgzQ3p5cVBzT2E1MkpLeklIUjhTUWdVWHVLSjZoaEozQVk5M1cySGdkejQ0TE01NTRkTVduWmplY2tDVFE1azQtTVoxdnpxOVlRS0J1SHpVbzV4bjZWRUhZbUQ0djJEZzBuc2w1YjRr?oc=5",
+        "title": "Zepto raises Rs 444 crore in pre-IPO placement, fresh issue size to shrink - Free Press Kashmir",
+        "sourceType": "google-news-rss",
+        "publisher": "Free Press Kashmir",
+        "publishedAt": "2027-01-01T11:50:53.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.147Z",
+        "accessible": true,
+        "status": "available"
+      }
+    ]
+  },
+  "shadowfax": {
+    "companyName": "Shadowfax",
+    "collectedAt": "2027-01-01T19:37:19.235Z",
+    "findings": [
+      {
+        "findingId": "finding_rss_1",
+        "sourceId": "rss_1",
+        "title": "Explained - Why shares of Delhivery and Shadowfax Technologies sold-off on Friday - CNBC TV18",
+        "snippet": "Explained - Why shares of Delhivery and Shadowfax Technologies sold-off on Friday&nbsp;&nbsp;CNBC TV18",
+        "publishedAt": "2027-01-01T06:46:48.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_2",
+        "sourceId": "rss_2",
+        "title": "Shadowfax CEO Abhishek Bansal sells shares worth Rs 52 crore; Helios MF buys - The Economic Times",
+        "snippet": "Shadowfax CEO Abhishek Bansal sells shares worth Rs 52 crore; Helios MF buys&nbsp;&nbsp;The Economic Times",
+        "publishedAt": "2026-12-31T15:33:02.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_3",
+        "sourceId": "rss_3",
+        "title": "Delhivery, Shadowfax shares fall over 4% as Meesho's logistics insourcing raises growth concerns;... - Moneycontrol.com",
+        "snippet": "Delhivery, Shadowfax shares fall over 4% as Meesho's logistics insourcing raises growth concerns;...&nbsp;&nbsp;Moneycontrol.com",
+        "publishedAt": "2027-01-01T05:44:03.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_4",
+        "sourceId": "rss_4",
+        "title": "Explained - Why shares of Delhivery and Shadowfax Technologies sold-off on Friday - CNBC TV18 - LinkedIn",
+        "snippet": "Explained - Why shares of Delhivery and Shadowfax Technologies sold-off on Friday - CNBC TV18&nbsp;&nbsp;LinkedIn",
+        "publishedAt": "2027-01-01T08:26:16.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_5",
+        "sourceId": "rss_5",
+        "title": "Delhivery, Shadowfax shares drop over 4% amid Meesho's logistics insourcing - FlipItMoney",
+        "snippet": "Delhivery, Shadowfax shares drop over 4% amid Meesho's logistics insourcing&nbsp;&nbsp;FlipItMoney",
+        "publishedAt": "2027-01-01T06:42:09.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_6",
+        "sourceId": "rss_6",
+        "title": "Shadowfax Technologies surges 5% on heavy huge volume; zooms 231% since Feb - Business Standard",
+        "snippet": "Shadowfax Technologies surges 5% on heavy huge volume; zooms 231% since Feb&nbsp;&nbsp;Business Standard",
+        "publishedAt": "2026-12-11T08:00:00.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_7",
+        "sourceId": "rss_7",
+        "title": "Shadowfax Technologies Ltd Hits Intraday Low Amid Price Pressure - MarketsMojo",
+        "snippet": "Shadowfax Technologies Ltd Hits Intraday Low Amid Price Pressure&nbsp;&nbsp;MarketsMojo",
+        "publishedAt": "2027-01-01T06:49:53.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_8",
+        "sourceId": "rss_8",
+        "title": "Shadowfax elevates Ankit Kala to chief strategy officer - afaqs!",
+        "snippet": "Shadowfax elevates Ankit Kala to chief strategy officer&nbsp;&nbsp;afaqs!",
+        "publishedAt": "2026-12-08T08:00:00.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_9",
+        "sourceId": "rss_9",
+        "title": "Shadowfax Adds WeFast to Its Logistics Network With ₹23.3 Crore Deal To Target Local Deliveries - Kotak Neo",
+        "snippet": "Shadowfax Adds WeFast to Its Logistics Network With ₹23.3 Crore Deal To Target Local Deliveries&nbsp;&nbsp;Kotak Neo",
+        "publishedAt": "2026-11-25T08:00:00.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_10",
+        "sourceId": "rss_10",
+        "title": "Shadowfax Appoints Deepak Goel As Express Parcel Operations Chief, Ankit Kala As Chief Strategy Officer - BW Disrupt",
+        "snippet": "Shadowfax Appoints Deepak Goel As Express Parcel Operations Chief, Ankit Kala As Chief Strategy Officer&nbsp;&nbsp;BW Disrupt",
+        "publishedAt": "2026-12-08T08:00:00.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_company_httpswwwshadowfaxin",
+        "sourceId": "company_httpswwwshadowfaxin",
+        "title": "Shadowfax - Best Indian Logistics Company for Express Deliveries",
+        "snippet": "Shadowfax is the leading Indian logistics company, offering logistics services including same-day delivery, next-day delivery, reverse logistics, and instant delivery. We provide intracity delivery and value-added services in India for e-commerce, SMEs, hyperlocal, and quick commerce businesses.",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "medium"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "rss_1",
+        "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQQjBiUFhzTlY0aDJBb0prQWZiODF5dVRzeV9XNmI0MFhNTjdSUjJQbWpJbEh0enZkNGN0MkpfamxXcnFTZFZPY2x5eXNwcnR6c29SejFkVk1vbXgtUmo1azFXNktnRWdkT19HazZNc3FHQmFFN0psTEJQQVZPaUJ6VmwwOThManBGLW82UWFPZnJTMTRxeVdOWVFxR0lDTGJtNDlRNlVDdjVnUWUxcDB2dTZXQ1Z4cWV3MVNLMU5QWVFONnBacEhKWWZITmE0VGhIOXB5TjluWkFvLWttWTN4S3MwbnVOTng0NlFLNWVuNDVCeDRydjB5SWlxNW9kMmttU1owVktfTjlBMHRyUzdHRdIBlgJBVV95cUxQS0FsVENycmFVXzd6NlA0M3ctbGpiWDQzUGJZRFdSN2tUUTB2M0RWY3pBamoxVkJVVjBDNUZjaDQ5NkRfbjc1X2ZJODZRdG0yMGFzYXBwdlpKYkMzWHdWOHZDRkNEMk52eDY1Mk5MUE8yR3VMRzdaaEZQRVJZUERSbFFTQjZrQ2hFbmZ3RUJMRGRTWGplM005MFU5eG52ZURGNFIwcTgxMHVTM2RNYXBKRW9LanQ0VVdkUXFyNklHU1NYTjJNdWtFWEROTEpKYk1peW9YYWt6a0I0VkZfMndXNV9MckNyYXhUY0g4dEx2WTNVLTN1QS1HeDgtT0NIbi02RnEySzRQMW5GNVo5ZDU2S3daRjgzZw?oc=5",
+        "title": "Explained - Why shares of Delhivery and Shadowfax Technologies sold-off on Friday - CNBC TV18",
+        "sourceType": "google-news-rss",
+        "publisher": "CNBC TV18",
+        "publishedAt": "2027-01-01T06:46:48.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_2",
+        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOVmRnMnBuRjRoYWNDM0xFOFhfZUFrRC1aMjJxNm1KM3pqQi1DVDZBcndtNTJoS1BsMHBqRmhOdmVVT0hOY2xXcTNsc05LVHJZb0ltS2VHdzFZX084NFVyTi1KYlRsaURMWUVjQ1hpa2tSOW9NbW1nWG1JaFhSLW9zZWFVaENLaklhdTlmUnJxbHcxYzdxMHFETXlzM1B4UGh3aS1OYk5kY0Fta2cyTTRoTUg0MEtRZEtMQ05pOWpMQnNMdlQ3b21MQ204RGNBU0tmc0tvQm9pc3dqLURFcnJyd3l5NNIB6AFBVV95cUxOX01HYUF5X3o3RWFTZFNtR192b2tIbjFydTctSjRpNFZGc082b2pBclVtM0tZaXVjaElRUXo3T3k2eVBWbE9EQTNacTl3ZGxJNGZJLWoxNGRuVGhvTGhVVEZPWlBPQ1ctRWNiRmpYcU82UDVCdVp3M0VzTU1PR3ZpVWxVQ3FPTk5JN2sxQWtsQ19oRVhaSlFmS2lId293YXVMd1RxZG8zbW9meTNMRkNjSGJwYm1uNm1uOW1ld1JUS3Fxc2lrSGZoY09DVXJWTjg5eVZWelNhMnBhOHJCdFBIOE1sa2RUTVR0?oc=5",
+        "title": "Shadowfax CEO Abhishek Bansal sells shares worth Rs 52 crore; Helios MF buys - The Economic Times",
+        "sourceType": "google-news-rss",
+        "publisher": "The Economic Times",
+        "publishedAt": "2026-12-31T15:33:02.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_3",
+        "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPMWM5blFLUENjUHJQVll3eEl4TjBNejhMZmg2RHc0dVd2bU9FMEpUdTNQZzZWdThibFlhcGtGZ1EtcEpQQ05mdDhsWWRZZ0lSbUNnWlBSMksxTEFzdG5jaDJlQ3IyMm03RUJsNG5iYm1wT3drSkw3QW9Cd3QwQ194WkhTa01KSHhwaGxGWEtHUjd1YWVvNF9FSUY3VVByanYwUFd0YjB5eXVJdFpXYlJ1V3NTT1NueElSWHExcnNjLTN2ejZYQ2o0czZRa3JKdVJUTXhESjNfR3JpSU5vMjJFSkJUNE1rOEtOZHFQME12ZE1RdzYwRFVzR1hUUktNR1FCSnBJ0gGIAkFVX3lxTE52dzB1dDhXNVJiUDRNb3pKQmo3Sm9qWGItYnllRzlWYXhMT3JUWVlvQ0JxbkNUdktPV1hBVmk4TWUtRTVzYkRxbFh4VEFNZ296SWNsbFdnYXZHUTRUdHpLSGp2UE5Nb3haS1ZoM0hoNEVCWUZpMGQ1eEtkUVoyc3h4X3JyNzczRVZTY0lnTjNMYndPd2VldnZaSk5HY2NVaWRvVzhKZlRvSWZ2MmNzdTdhTGVObkVpSzRQMnQ4QmlvRnNpb1NaWW5wdnJFcUtRNVpnOXBadHdtOElEVjBOUHVwNTFTLW1fRlZ1M1dpaEx3cHJTWkdmQjk3N0NPX2Y5MW1aTnphaF9EUA?oc=5",
+        "title": "Delhivery, Shadowfax shares fall over 4% as Meesho's logistics insourcing raises growth concerns;... - Moneycontrol.com",
+        "sourceType": "google-news-rss",
+        "publisher": "Moneycontrol.com",
+        "publishedAt": "2027-01-01T05:44:03.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_4",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSTJsS0RWWGt2RFM3M3VZNE1pMUhLSFFpSEo2TGJjYzlrUGcyXzRSNmVXRjJGelNfWmh5alk1bjAteHhDNldTc205TnBfbjFEczFEVFlTYmEtY3Q5UVBRWS0xX21QSlhhekJsdkdCR1pfUWxIRTFodWx6MVRUa09rUnFvM3IxcThsbzRHbjhoZ09NSUh3RzVXTVJsUEFsOGJQNm5WME1reGVaZ25Eazl1TV9zNTFJa2dFbUdtbmJLcw?oc=5",
+        "title": "Explained - Why shares of Delhivery and Shadowfax Technologies sold-off on Friday - CNBC TV18 - LinkedIn",
+        "sourceType": "google-news-rss",
+        "publisher": "LinkedIn",
+        "publishedAt": "2027-01-01T08:26:16.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_5",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRXQ1aWZ5UDhUdnFsckdCWTBBZ1pHSXZqUkJuUVIzS3JPeV9uM3BHcl9DbFVoelhoZjlGOVF6aDdMalVUYUh0bmc5ZTZDVFhEVFRCYUVaN3J1ampLRVVfVktxV0JnWV9rYmxOV3pzYnFpTDVKZnpVaGFfal80VjBkWVJzaDJubnFyOVhZdmVMYUt0MVhicmY5UDhGTjVJQThX?oc=5",
+        "title": "Delhivery, Shadowfax shares drop over 4% amid Meesho's logistics insourcing - FlipItMoney",
+        "sourceType": "google-news-rss",
+        "publisher": "FlipItMoney",
+        "publishedAt": "2027-01-01T06:42:09.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_6",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPZnRRTGpNcWRiVjZVUlhVYlBpcUtQVHRVeUtpSVdnUkp5cm9wWERjenFxYUVLdUdHNE9fU09NUFJSY2ZzdEI3SmlxeTZKdnZRdm84UUtVWnpzS0hFTnVnY2JhN2hVdEJneWtnQldkNVJYMjI0YS1MaXB2M3dGal9iS09qVG5IdTNpaEdxU0M2bUtKWXhrc291Zms4dk1lcU5PdU9uT3l5ZW9mVXdXbFhkSUFpWlNBM0xGc1JhVzc1ZktWX255LUNDbkNJTEEyM1hra2JYQW9n0gHbAUFVX3lxTE53UlBCblJJQTRrNXFPa2JVdVlNTkpmOTBud1JfNkstTGlIQUN5VnA1RHBTdnRzcGNDdl9BMmJUWkxILTdCcEJnYlREaUNGTkxEdmNoaTRfbVVCWjJQVzltNzZBdjlZNkktRFVFeTVybGtZaGhsa0E3MjZDVkRST3ZKakVwX3hHWXVhMHB0N2JhcEhuSW56aHZRSWsycFgxel9mdU1Rd1dfakxFZTc5XzRpVEg5ckZTRDQxdmxNXzNXVjBORGVkQ2h5bVBVOVg1c1pkWHQzcGE2dnVZOA?oc=5",
+        "title": "Shadowfax Technologies surges 5% on heavy huge volume; zooms 231% since Feb - Business Standard",
+        "sourceType": "google-news-rss",
+        "publisher": "Business Standard",
+        "publishedAt": "2026-12-11T08:00:00.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_7",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTnU0ZnR3bXI2Q2ZOclJ2dWd5bkFzM21PN3JqZC05UVlEanFHSVBERGg1cHliODR6SGhkNnBndWlma0dQUk5BUWMyYlpsY0FIRVBEenVadENUNThxbDJidF8tcXdNRDRDdEhvVklTZ2JKLUJCQ19Cdm9wUkFnRDlvTEI3a09CMFFOLVY2M1VUeWJCNVNnSEF0QkxZNFBhU3BPaHFwNG9keDV6N2RiOHpMclMzMTMzTkZNOUM0U3VPSQ?oc=5",
+        "title": "Shadowfax Technologies Ltd Hits Intraday Low Amid Price Pressure - MarketsMojo",
+        "sourceType": "google-news-rss",
+        "publisher": "MarketsMojo",
+        "publishedAt": "2027-01-01T06:49:53.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_8",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSkdPTktqV2paQVlmUzVrSkR2cWpVVnRoRE9XaXFTSkczMWpUVVlWQUJXZE5WRGtyVjVsdkcxbGVYVHpIWXJJSU0tYmhhUUVvdVZWZE1RVlJuaDg1LTRlZVk5dDNKLUI5LUFKZmlPdGpfdFFndkRxaVJxc0tTYWhmcmtwcjJyMUNmQ3hrYkpfTkw2VE9UOEdHNVA5Rl9PZVhnS3VhZg?oc=5",
+        "title": "Shadowfax elevates Ankit Kala to chief strategy officer - afaqs!",
+        "sourceType": "google-news-rss",
+        "publisher": "afaqs!",
+        "publishedAt": "2026-12-08T08:00:00.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_9",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQjFva1NORGFPcC1fejZlWk1UVldydXBrM0k2R2lGbXQ2M3l0cTlBY2hieU0yUHB4WjdvVGNmdG95WWdTLTZPMnVORmJjaTVBWTZUN2wzWGZJYmpIbWRLblVaaEEtR3JBODFCVWl5MjNEMWFlZUszRmNHNWxJaEhLN2hGamw4RXREV1ItNTE0bi1vNXZHTm03Ymd6d2hzb2xlVG9SX1hUc0lLcmZiSVRSQW9Hdk84eTROUFJWTkhxRQ?oc=5",
+        "title": "Shadowfax Adds WeFast to Its Logistics Network With ₹23.3 Crore Deal To Target Local Deliveries - Kotak Neo",
+        "sourceType": "google-news-rss",
+        "publisher": "Kotak Neo",
+        "publishedAt": "2026-11-25T08:00:00.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_10",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQYXlQbTdtNkxFVGxvMTJ3TEV2d2swR1c0ZUk2ZllDX05iamNaYnE4VHBCbktEWURTZzl5SWd1aUZxRUpnUDdEUWY2NmppTC1vTUNoWENwVTRGdlhzY0FzUmV1cHVPeTQ3REdnN1JTNk1wcDNGbUNJeHZ4VEVfTm0tX1Z4WFVNRUtKR2M5Skc2WjM2R1M4QzBfQmdOUE1rMGI0VDZ0YjhkNVprVU5mSThyLWg3V0JvQ3FRMGFIWWxaM2JGRUNsclQ4SVlTOG5vQjJjVHJ3cElPUDdGUUE?oc=5",
+        "title": "Shadowfax Appoints Deepak Goel As Express Parcel Operations Chief, Ankit Kala As Chief Strategy Officer - BW Disrupt",
+        "sourceType": "google-news-rss",
+        "publisher": "BW Disrupt",
+        "publishedAt": "2026-12-08T08:00:00.000Z",
+        "retrievedAt": "2027-01-01T19:37:18.096Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "company_httpswwwshadowfaxin",
+        "url": "https://www.shadowfax.in",
+        "title": "Shadowfax - Best Indian Logistics Company for Express Deliveries",
+        "sourceType": "company-website",
+        "retrievedAt": "2027-01-01T19:37:19.234Z",
+        "accessible": true,
+        "status": "available"
+      }
+    ]
+  },
+  "swiggy": {
+    "companyName": "Swiggy",
+    "collectedAt": "2027-01-01T17:42:27.005Z",
+    "findings": [
+      {
+        "findingId": "finding_rss_1",
+        "sourceId": "rss_1",
+        "title": "Swiggy shares crash over 8% after rival Zepto raises Rs 444 crore as company eyes IPO. Buy the dip? - The Economic Times",
+        "snippet": "Swiggy shares crash over 8% after rival Zepto raises Rs 444 crore as company eyes IPO. Buy the dip?&nbsp;&nbsp;The Economic Times",
+        "publishedAt": "2027-01-01T07:35:21.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_2",
+        "sourceId": "rss_2",
+        "title": "Swiggy Shares Fall 8% Over Instamart Losses and Quick-Commerce Competition - Equitypandit",
+        "snippet": "Swiggy Shares Fall 8% Over Instamart Losses and Quick-Commerce Competition&nbsp;&nbsp;Equitypandit",
+        "publishedAt": "2027-01-01T07:45:00.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_3",
+        "sourceId": "rss_3",
+        "title": "Swiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts - Inshorts",
+        "snippet": "Swiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts&nbsp;&nbsp;Inshorts",
+        "publishedAt": "2027-01-01T11:37:44.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_4",
+        "sourceId": "rss_4",
+        "title": "Record New Year's Eve Orders for Zomato, Swiggy, Blinkit - Rediff MoneyWiz",
+        "snippet": "Record New Year's Eve Orders for Zomato, Swiggy, Blinkit&nbsp;&nbsp;Rediff MoneyWizNew Year's Eve 2026: Swiggy gets 1.87 lakh cake orders, Instamart sees ₹1.02 lakh gold coin purchase&nbsp;&nbsp;Livemint5.2 lakh plates of Biryani, 3.2 lakh cakes, city that tipped the most and more: Swiggy shares record numb&nbsp;&nbsp;The Times of India",
+        "publishedAt": "2027-01-01T10:38:05.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_5",
+        "sourceId": "rss_5",
+        "title": "New Swiggy food report reveals the most popular dishes Indians ordered on the last day of 2026 - Mid-Day",
+        "snippet": "New Swiggy food report reveals the most popular dishes Indians ordered on the last day of 2026&nbsp;&nbsp;Mid-Day",
+        "publishedAt": "2027-01-01T12:38:09.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_6",
+        "sourceId": "rss_6",
+        "title": "Swiggy Instamart report highlights ₹1,02,412 gold coin and popcorn order - NewsBytes",
+        "snippet": "Swiggy Instamart report highlights ₹1,02,412 gold coin and popcorn order&nbsp;&nbsp;NewsBytes",
+        "publishedAt": "2027-01-01T08:12:31.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_7",
+        "sourceId": "rss_7",
+        "title": "Swiggy Instamart user spends Rs 1.02 lakh on gold coin, popcorn on New Year's Eve - India Today",
+        "snippet": "Swiggy Instamart user spends Rs 1.02 lakh on gold coin, popcorn on New Year's Eve&nbsp;&nbsp;India Today",
+        "publishedAt": "2027-01-01T08:01:49.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_8",
+        "sourceId": "rss_8",
+        "title": "Goa man works as Swiggy delivery agent to pay first laptop's EMI, learns video editing, earns Rs 15.47 lak - The Economic Times",
+        "snippet": "Goa man works as Swiggy delivery agent to pay first laptop's EMI, learns video editing, earns Rs 15.47 lak&nbsp;&nbsp;The Economic Times",
+        "publishedAt": "2027-01-01T17:06:30.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_9",
+        "sourceId": "rss_9",
+        "title": "Delhi Swiggy delivery partner throws customer’s food order on road after claiming he waited outside house - The Times of India",
+        "snippet": "Delhi Swiggy delivery partner throws customer’s food order on road after claiming he waited outside house&nbsp;&nbsp;The Times of India",
+        "publishedAt": "2026-12-30T12:20:00.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      },
+      {
+        "findingId": "finding_rss_10",
+        "sourceId": "rss_10",
+        "title": "Swiggy delivers half plates of food instead of 3 full plates order: Customer wins Rs 20,000 compensation i - The Economic Times",
+        "snippet": "Swiggy delivers half plates of food instead of 3 full plates order: Customer wins Rs 20,000 compensation i&nbsp;&nbsp;The Economic Times",
+        "publishedAt": "2026-12-31T04:21:09.000Z",
+        "evidenceType": "fact",
+        "isStale": false,
+        "relevance": "high"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "rss_1",
+        "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOWl80VV9aeVgtRWloSDh6U29CV2ZvYWhuWTV4eWtsOVFKLTQ4QXQ2blp4SkdWOW9icXZGalFvaTJMSFlMeGlpYkNpdjNPNVJXbU9XaWRSLUJ4eXYzQ2Exc1kwdHZaT040LUdRWmRjYjVPTjNJeng3UEx4cTVLNElRazRxR18wWS1KaVJJeUtQNTgtekRkekxVZHhPeEMzUlBMa0x2Nm02QmJ5azRlQzk3NUtkMVNtVTIzYkdhNVMxTDFsdlFSYlhYVFZ1MlFod0FXU0FZNi1KTU43c0RrNlVHQllBaEx6T0cteXJKZUVrblQ3NXR2Wm1xUmVqVDJzNDDSAYQCQVVfeXFMUDZJVUR4Q21UU2I4X2NlOUZ2TzBTN3ZxNklRX2trOUtEaG1jZHpRZXFKYjdXeFR4M1FELUk4WE15MVB6N3I1U2QtcGlWYkotSnA1ZXlRb1FsTHEwaXhpQnM2amhIaE12QV9wQl9Jc0hVclhjZlBkY0ZrcnoxZVlGS1BEdjZUSGtuTVljZE1FUHJXZTBYa1pzeUVNZG5lV2tfTmlfcVdIb29uTGxmaVc4ZGZBLW1SYjRVbVBWVFAwT0JQV3pBRjVpQllyZDBOWUh4bUVfcmlhcHdFVjdlOU1kRk5jTlE2RWZGR2JBNURiYWZDa0gwaVhZT25vajVsTUdUaHlqR1I?oc=5",
+        "title": "Swiggy shares crash over 8% after rival Zepto raises Rs 444 crore as company eyes IPO. Buy the dip? - The Economic Times",
+        "sourceType": "google-news-rss",
+        "publisher": "The Economic Times",
+        "publishedAt": "2027-01-01T07:35:21.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_2",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOb3NrVjJVcmdHc1lheW44bjZpcHdReFJtNFpLaUpkX0cxSEtkcmJRb3JZbDJXcUhyQ3pPRU1EY2VyVGd6OWRBdzhDTVgyVnhuTl9UcDlIUW41Q0NNUUlpNWRwWHlkYWFJREZQN2Q4c1NRdnNZNVdvd0FCeV9CZUFTcnlrQ3M4QlVLQjRfYVNCNUkxX0hjY1ZzVVM1aGE1M3E5MWJQRDBB?oc=5",
+        "title": "Swiggy Shares Fall 8% Over Instamart Losses and Quick-Commerce Competition - Equitypandit",
+        "sourceType": "google-news-rss",
+        "publisher": "Equitypandit",
+        "publishedAt": "2027-01-01T07:45:00.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_3",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZEZRRmFnNXI3MHhISlJqZU9kX0pKZUpLeF9QcThKSjZ6STdYRXg1WVlZTzV4LTRLYzVRSlBJSmNycWc4eENDVHY2Tlg0VC02NlB5aW1raFlHUlNvMGRYS3RTUVpJckctbE9ZcWhfOUdESjFrMnNaQmxDSFREOXAyTFpaYkhiYW5UMmZjdk83OFllREVSMm8zejBKem5jSmd6NjhiWE85ZUvSAa4BQVVfeXFMTmxwLU1yMTU0SkxkNFd4ZkFQb200RjJfN3lEbTJOMkZlOGhad19YZ1pNbXdzMmJOeHo0UHhLY1d6NG1FUFJxaVppRGxHeWZXM0dabHhBZ2lZazlmaFhPc3E4X1VNUlFkcVFQWDhIMWNXVnZrQ1BOVkRQSHVMOWFvM1BRMUctQkZoZzJaemRaczVGeTJvd3ZHX25CaU9hNDJLUUo2bDcyT0h0N2tub1h3?oc=5",
+        "title": "Swiggy shares fall 8% after Zepto raises ₹444 crore in funding | Zepto has paused its IPO plans | Inshorts - Inshorts",
+        "sourceType": "google-news-rss",
+        "publisher": "Inshorts",
+        "publishedAt": "2027-01-01T11:37:44.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_4",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYUlidFhvZ3paTGVxZzJaWVBJR21Qbmc2MUhhdmRPYnBKUTI1c2UweldObFRhb2ZSa0w1SE4yUENEblBZMVh0anVNT3UxaVpESFdiVDRMRnc2LTJ4bk5sZVdVWi11ZnFnemg0SW9NcVpzWll5a3EyWldNUEt6Q0xSVTMyOF9uOThod0E5a2R5emZFNlduV3VGMVB5bmR5VExwSHRjaW9MVnBOUdIBrwFBVV95cUxPa2RYTUtuR19UZE9SNXd2NXNiQkNHRjRiSDJDemJCOV9FUnN3ZW15MEJKckhmaXduYV9QRkgyanpXUGpaT05MUUpTZ01IWVF5dGh2RTctM2puckhkMjZDei1mWXJwaVhrOFYtRTYzLTdUczg0YlZ3X3BUdjVNWUJEX3JXX0sydVAyeHUyVlB4V0xNMDJGU0dMZjlKN0duWW56S2t3WDNjQmNRd0lGenhF?oc=5",
+        "title": "Record New Year's Eve Orders for Zomato, Swiggy, Blinkit - Rediff MoneyWiz",
+        "sourceType": "google-news-rss",
+        "publisher": "Rediff MoneyWiz",
+        "publishedAt": "2027-01-01T10:38:05.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_5",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdXJuZExlNzhyZDRLZlU1VWFLSlFvVUlCNURBa0o4NU9QMEdtd3ZmaTFMcmVmcnJtN1NaeEgyd3R0T3YyalpfYjMtYmMwa0piN09XMnpBZC1FOWFrOF9ZRTlWVVRvS2hvNXlXRUZ4bXVGUmE4RHpqRlV2TGpHeWRyMEJyaHd6NHBpRXQxdHEzbVFqQlJwS1JtQW5BTEY0ckxDaXhUcDkwVVhObzJsNDYtTGEwNkNmXzZlSHpTT0pLTnNjUjhoRlNpbFZoSXNacnVpeThxaw?oc=5",
+        "title": "New Swiggy food report reveals the most popular dishes Indians ordered on the last day of 2026 - Mid-Day",
+        "sourceType": "google-news-rss",
+        "publisher": "Mid-Day",
+        "publishedAt": "2027-01-01T12:38:09.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_6",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcjlLWnJObWZVNGRQdWhQTXVlUkE5ejFTVTV4TDV2UzdwZ2V5cFpqWHQ3N0szY0pCdXd5X1h6Q3FTa0l0WENTc2drTXYxbUF0VUY5UDJXWG5YMzVJcV9wWGw4SjBqSzFWYnVjSUYxRTFWSk9ZZzh0YXNqVGN5UzBwRlV0NnpNNGN6dy1BMGNPdWRaS0JENHFRMUVyLXYyMFNwSl9LWFdSMEN2amF2Ul9YNlNBT3gxN2w5Nkhj?oc=5",
+        "title": "Swiggy Instamart report highlights ₹1,02,412 gold coin and popcorn order - NewsBytes",
+        "sourceType": "google-news-rss",
+        "publisher": "NewsBytes",
+        "publishedAt": "2027-01-01T08:12:31.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_7",
+        "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPM0NlYV94b0NFb2Q0N1AtM192aXRhTGhBVmdBc1IwMlV1aTEtWmF2MHo3ZXlnV2tYdXhFN1drMVhpMnBDVEhxVG16OGFTMndZdUROTHpsRENBTjFiZnJ6RlgyQlNoX2NKVG9tMDIyNU01WnpOZ1p5NTFIa3JBR3VFcmo1YUFsRDhkd2NpejkxdUpnWnVoV29qYl95LVpjZFR0cy1uYWZ1Rmp5OWJBc3d6LUFwY0pZSU92Xzc5SFRiakJ3dUxvRmRiNndBLTRPOHQ0T01NTm0xQ1MydGhWWFHSAeMBQVVfeXFMTk9KSXo1Q3dGVklvOFRFalhSdGZpOERxRXNZQXBmYnVFbndFWnlWakhiOTR3UnRKSmdYdzRaNG9reFI5RE9rc0lvRVczVXYyZVptTDRQckVQX2VNVWwzZ2dXcV9KdTRLLTV6TWpFMkxnSVNNNE5ROE0wdTRIdV9uMG5Lb2dnRFBkNUZVcVlrME9jNE9KWk9WempFd0gwdHhCb1dQOTFXQ1hDUktpNS05T201dlItd2tDZjFoOWNUT1dtN3VGZHFPYVlnUE5YVVJaQUZyTmNPbzF5UXdCdXJRQURONEE?oc=5",
+        "title": "Swiggy Instamart user spends Rs 1.02 lakh on gold coin, popcorn on New Year's Eve - India Today",
+        "sourceType": "google-news-rss",
+        "publisher": "India Today",
+        "publishedAt": "2027-01-01T08:01:49.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_8",
+        "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxNMlpJM055NzNxZEJNQVhKbDdKenVERTlOT3dVQkxCaTdXYWFnX3lkOHZXRDJldjQ4MjJlcEZiWHlkaXFjc1I4NEVmamFvY1NjT29EZ2NlOFFWVEJkbXk1amxYUTAzdWk0Ujk0cjBrYzRWYkRoZmFHOXBXdXdxQmtlNG4xNF9UYmFIbmhueElMaE9pSmNOdlpfNnk5dVZ4NC1XUE13a01waDZKY3F2WWtLSmZpcU1HcEtzbW5mUktYeFVScXZGdUs4MlNMeW9meV82bHJTU2liTnhRZWVXSkRJZWYzWU5oTWpZcC1NNDZHM3NPRFVhMEIyeTFuTTB2WTJ4OF9GTF82aGVtcjhvRzBPSFNmWk1FbUYwY0Jud0hRWUZMTTFDWFZLbzd2YlJYSzY3WlN6Rk54aW02VHfSAcACQVVfeXFMUG1jdmdCT0RXY2VBbVdONWs4cklqSVd1Mi1TZWtZQWExZ1RtMzA3NTVRNFdSdmVZbmEtTWxZYV9fY1ZIYXZ5TEVDZkk2ZEFMaVRGakFwZ1Y0MkJ5V1pMZ3NNcE94X3MyMmlFRjBjTU9xMUNMd19XLTc5bWhoVlhVUFVBcVZDRXZxQmRhZnJhUWVGTEd3Y3YtSDRfQ1ZIR2dNRTF1QnZQYXRTa29EMXpMMjR5SUk5N1dLM3BHbnVoTjJTQksxUGMtQWRWZEZUZFF5Mms1UGZxU0JROXBrUENLaUI0XzAwVklOdVlPa2lobDZiSGlYcUtnWXhQTnR3cjc1TllpUEswNjdzazBSMmxRYlVlai1BZGVrMm5sUFVJWl9xRWZfY3dGNDl5RERaeTBnelNwM09URjF3LVl6Qm94Y0w?oc=5",
+        "title": "Goa man works as Swiggy delivery agent to pay first laptop's EMI, learns video editing, earns Rs 15.47 lak - The Economic Times",
+        "sourceType": "google-news-rss",
+        "publisher": "The Economic Times",
+        "publishedAt": "2027-01-01T17:06:30.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_9",
+        "url": "https://news.google.com/rss/articles/CBMinwNBVV95cUxPeHNnRkNJX0FPcFZFUUZTNmpoeC1OUzVsYWJJUnZ5VHRXLVBKSFFwdkJoRFZBRk5iN25IU1pVTWtzSXU5cVVpQnNlcEwyd3QxSzFlNnBHUzVvSnZCMmtqc3N0azRCdWVQTW1OTEJMNHI3OHpNLVBUWVJxWGtrMTVpZXFfcEdLNmY0Nl85NDNJN19GUi1oczhFOWpwb1QzUGN6MEJ4ZVMzVVNkNHBPY1Z1RG1nYjdCQkFyclFhSE9TdVA4QnhIaHhQSzQ4c0xKYmNPRTVOOUhaajI4RXFmcHJodlJDS3lvcFJiSWVESmgyUzVaQUNoZExFMHFRR19oWmF0UkZhRTRaanQ4MHJsU0h2ZzdEMm84VWtzQXF5cGJDcGY4UW9BX25Zc3owWlpYcDhzMlhucHBwRy14QUtfODJRYnIzeDhHOExuMk5FRXJxdGdvbHZMX245aWpVME1iVEpienRHTDRHLW5GN0I1c2ZKbHN3Y3NaS0ozOC00WFRBbDZrdnc5RVNDcE42S1lGTVJGOW9Nc0tDeU9ibkRJellz0gGkA0FVX3lxTE1PeUFLdzdPSTJYenFiVl8xYkpqdVFFc2pWX3RLMzZmTzRIOTRtaldGNldfbS1mNF8xZlRwZlhvZjN6NUVBaVgzeVZFdnJfV0Y3N2U2TDBlMmVKMFZ2WkR5VGRlUFRFcHp4cXZjeFZ5Nmh2Y1JuVEE2OGtIVXl0WW45LXFmUVRVMHhCdHhWaHR4VEc1SXBsX2VmOHJNeU14ZXZCVTFJdUx6REs3TjRMaDQzQzY5ZWJQU1RNZ2V4UFctNHJsV1NEVUtVeHlnNTh1S1dBQ2ZQdjU0dS1FQm9ueGNVdUNadnpZWkVFMVdYS3Z5cGJrVnFQUC12dGVFUDNVeFBrZXk4OW11X2QybjNTVzBiNk1nQWpLeHhBWDhzenZpU3lxbC1ZVloxY0d3U3czN2tndmlIYXBCNlQwYmd4N08zNHBQNVBOcEVkdm9yNDJUSFVRQ1BZdnN4WHVqUXNRbFRkVzdGWmtWb2k0WGxFMjVIa0pFZW04YUhsNHYtNjFnLTF6YWlpd29iek5mQXRJYnBDTjVRdm5tc0FpVnFTckktZjBMMg?oc=5",
+        "title": "Delhi Swiggy delivery partner throws customer’s food order on road after claiming he waited outside house - The Times of India",
+        "sourceType": "google-news-rss",
+        "publisher": "The Times of India",
+        "publishedAt": "2026-12-30T12:20:00.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      },
+      {
+        "sourceId": "rss_10",
+        "url": "https://news.google.com/rss/articles/CBMi9AJBVV95cUxPWGRNdVlXNWhBaFFONFJFTnl6ZFJuNFdZMjkwaUpyYW9BaHBKVzJQOGlpZmdScTlMOTJyMk1fVmFFQ3RKc3VJaHFjejNVN2RjZjBxUUE4dlFTSjB4TjRXYmlQWEpfc0x2RTY1eHZneHVQMVc4bDdOdWxENHlfUy1jaVI0ckF0UVhPV0F3MGNZZHI0RWk0WGJoR0IxR05oWWE2Wk9CYXFRZVExRi1WdkJzSE5vWFl3TUt4TmtlYTdwQWtydUdHX2ZETnp2U2tPcEZ2Mm9jNHRSOXdBUTBHcFBPS3ZsalFoLUhJZnhFcUQzX2NmN1FienpERm4zbjdEWGdjWjlLRlVDWm1wRU92d096V2hyclZ1TFd6Tm9lNGxtNWE0MUNtVFhpUGdyN3Jic05ZcTJWV2lIMzFRSlpBX2VjbG04UVByZEhoYUtVVDVvcFR0ZWpRUzlZVUl0WVA4MFZURVFuNTJSTFdjeS13aUpVU2R4OHrSAfoCQVVfeXFMTUhMTko3QTFxdTROWDFWM2lUeDlpSHZFWE5ZX21rM0hmWlAtM3hfcGhDNkxRMzZyOGpMcnIyVktSeXVVeU9jNGJRZDZacEYzYWtNdWhKZ3VKYmtFWnc0Q1RyTFZxQjJBOEtQZHdZc2RodmhmQXl4cGVxdDVVTzlILTAydVpMREVHMEg4eF9fMFlFZFQ1eWxsTGZDS0RLMUdjd3FQUlY4QjlWYy1mbTJ1dzZGbmtHbjg3LUJiVHZwMWxhSnBTRzZxaG94VHhGRGRlSlk4blRNa3JJNVh1VFpjZC1sWGxEbG1WSDIzWHpjRGY2WllRQ0xHX2dMNElLSHBmd2JTRTJKbkdLXzRzbUJSaDUwcnU1TDN1MEtDYjJLY2NVcFlvbVlmU0oyQzBwWFBYemN6d2ZTdnZ6R3pKeW5oNFRMT3RpLVdsRUlTb1VHX2xRM1pfMEtkTTFQMU1RQXlVU1B0bXVwVy1pYmdtNmVEQWV6ZWFiTHJkU0tR?oc=5",
+        "title": "Swiggy delivers half plates of food instead of 3 full plates order: Customer wins Rs 20,000 compensation i - The Economic Times",
+        "sourceType": "google-news-rss",
+        "publisher": "The Economic Times",
+        "publishedAt": "2026-12-31T04:21:09.000Z",
+        "retrievedAt": "2027-01-01T17:42:27.003Z",
+        "accessible": true,
+        "status": "available"
+      }
+    ]
+  }
+}

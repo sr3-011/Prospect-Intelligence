@@ -45,7 +45,8 @@ export async function runWorkflow(body) {
     const node = nodes.get(name);
     let branch = 0;
     if (node.type === 'n8n-nodes-base.code') {
-      const result = await new Function('$json', '$', `return (async () => {${node.parameters.jsCode}\n})();`)($json, $);
+      // URL is hidden because n8n's Code node sandbox does not provide it.
+      const result = await new Function('$json', '$', 'URL', 'URLSearchParams', `return (async () => {${node.parameters.jsCode}\n})();`)($json, $);
       $json = result[0].json;
     } else if (node.type === 'n8n-nodes-base.if') {
       branch = evaluate(node.parameters.conditions.conditions[0].leftValue, $json) === true ? 0 : 1;
