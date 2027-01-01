@@ -3,12 +3,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, ChevronRight, History, LayoutDashboard, Menu, Moon, Plus, Search, Sun, X } from 'lucide-react';
+import { Bell, ChevronRight, History, LayoutDashboard, MailCheck, Menu, Moon, Plus, Search, Sun, X } from 'lucide-react';
 
 const navigation = [
 	{ name: 'Overview', href: '/', icon: LayoutDashboard },
 	{ name: 'New prospect', href: '/prospects/new', icon: Plus },
 	{ name: 'Execution history', href: '/history', icon: History },
+	{ name: 'Human email review', href: '/review', icon: MailCheck },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -92,7 +93,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 						<div className="hidden items-center gap-2 text-sm text-[#9699a2] sm:flex">
 							<span>Workspace</span>
 							<ChevronRight size={13} />
-							<span className="font-medium text-[#303238]">{pathname === '/prospects/new' ? 'New prospect' : pathname === '/history' ? 'Execution history' : 'Overview'}</span>
+							<span className="font-medium text-[#303238]">{pathname === '/prospects/new' ? 'New prospect' : pathname === '/history' ? 'Execution history' : pathname === '/review' ? 'Human email review' : 'Overview'}</span>
 						</div>
 					</div>
 					<div className="flex items-center gap-2">

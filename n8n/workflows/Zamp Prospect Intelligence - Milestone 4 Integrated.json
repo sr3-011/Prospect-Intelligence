@@ -1,0 +1,419 @@
+{
+  "name": "Zamp Prospect Intelligence - Milestone 4 Integrated",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zamp-prospect-intelligence-milestone-4",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "569f4c89-21e8-4ffd-8087-d9cfe7ac4388",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        80
+      ],
+      "webhookId": "zamp-prospect-intelligence-milestone-4"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst source = $json.body ?? $json;\n\nconst cleanText = (value) =>\n  typeof value === 'string' ? value.trim() : '';\n\nconst prospectName = cleanText(source.prospectName);\nconst jobDesignation = cleanText(source.jobDesignation ?? source.jobTitle);\nconst companyName = cleanText(source.companyName);\nconst productOrService = cleanText(source.productOrService ?? source.product);\nconst valueProposition = cleanText(source.valueProposition);\nconst companyWebsite = cleanText(source.companyWebsite);\n\nconst missingFields = [];\n\nif (!prospectName) missingFields.push('prospectName');\nif (!jobDesignation) missingFields.push('jobDesignation');\nif (!companyName) missingFields.push('companyName');\nif (!productOrService) missingFields.push('productOrService');\nif (!valueProposition) missingFields.push('valueProposition');\n\n// Validate optional website without URL constructor\nconst websitePattern =\n  /^https?:\\/\\/(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}(?::\\d{1,5})?(?:[/?#][^\\s]*)?$/i;\n\nif (companyWebsite && !websitePattern.test(companyWebsite)) {\n  return [{\n    json: {\n      valid: false,\n      statusCode: 400,\n      errors: [{\n        code: 'invalid_company_website',\n        message: 'companyWebsite must be a valid HTTP or HTTPS URL'\n      }],\n      prospect: null\n    }\n  }];\n}\n\nif (missingFields.length) {\n  return [{\n    json: {\n      valid: false,\n      statusCode: 400,\n      errors: missingFields.map(field => ({\n        code: 'missing_required_field',\n        field,\n        message: `${field} is required`\n      })),\n      prospect: null\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    valid: true,\n    statusCode: 200,\n    prospect: {\n      prospectName,\n      jobDesignation,\n      companyName,\n      companyWebsite: companyWebsite || null,\n      productOrService,\n      valueProposition\n    }\n  }\n}];\n"
+      },
+      "id": "cf1b0d6c-7769-484a-bf91-b4b0bc40f0ef",
+      "name": "Input Validation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "b9f4bdc9-1c55-42e1-9ab8-05d0f34fcfbb",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9bb9b482-94bf-48be-8214-83136c514040",
+      "name": "Valid Input",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const createdAt = new Date().toISOString();\n\nconst randomPart = Math.random()\n  .toString(36)\n  .slice(2, 10);\n\nconst runId = `run_${Date.now().toString(36)}_${randomPart}`;\n\nreturn [{\n  json: {\n    ...$json,\n    run_id: runId,\n    created_at: createdAt\n  }\n}];"
+      },
+      "id": "56d86bfc-fffe-43b8-8355-128ca40e7585",
+      "name": "Generate Unique Run ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const run = $json;\n\nreturn [{ json: {\n  success: true,\n  run_id: run.run_id,\n  status: 'accepted',\n  prospect: run.prospect,\n  current_stage: 'input-normalisation',\n  message: 'Prospect input accepted and run created.',\n  created_at: run.created_at\n} }];"
+      },
+      "id": "0dadfa80-4507-4aca-be77-00a14937062b",
+      "name": "Prepare Structured Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  success: false,\n  run_id: null,\n  status: 'failed',\n  prospect: null,\n  current_stage: 'input-normalisation',\n  message: 'Prospect input validation failed.',\n  created_at: new Date().toISOString(),\n  errors: $json.errors\n} }];"
+      },
+      "id": "b8f682a6-f4ab-4246-b967-a11765029a44",
+      "name": "Prepare Validation Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "531562e5-8328-4598-8ffa-019525c16523",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "9ea52103-22f5-4644-8fbf-5356b098c63e",
+      "name": "Respond Validation Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        960,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prospect = $json.prospect;\nconst companyName = String(prospect.companyName || '').trim();\nconst rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent('\\\"' + companyName + '\\\"')}&hl=en-IN&gl=IN&ceid=IN:en`;\n\nreturn [{ json: {\n  ...$json,\n  rssUrl,\n  companyWebsiteUrl: String(prospect.companyWebsite || '').trim() || null\n} }];"
+      },
+      "id": "9851ae8c-8bac-42f8-bb7b-acd9c9e748d3",
+      "name": "Build Research Targets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.rssUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "c7e40cd2-efe2-469d-8383-345fe7153989",
+      "name": "Collect Google News RSS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        -160
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst target = $('Build Research Targets').first().json;\n\nconst companyName = String(\n  target.prospect?.companyName || ''\n).trim();\n\nconst retrievedAt = new Date().toISOString();\nconst MAX_FINDINGS = 10;\nconst MAX_DESCRIPTION_LENGTH = 500;\nconst MAX_AGE_DAYS = 180;\n\nconst raw = $json.data ?? $json.body ?? $json;\nconst xml = typeof raw === 'string'\n  ? raw\n  : JSON.stringify(raw || '');\n\nconst statusCode = Number(\n  $json.statusCode ?? $json.status ?? 200\n);\n\nconst httpOk = statusCode >= 200 && statusCode < 300;\n\nconst hasFeed =\n  /<rss\\b/i.test(xml) ||\n  /<feed\\b/i.test(xml);\n\nconst decode = (value) => String(value || '')\n  .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/gi, '$1')\n  .replace(/&lt;/gi, '<')\n  .replace(/&gt;/gi, '>')\n  .replace(/&amp;/gi, '&')\n  .replace(/&quot;/gi, '\"')\n  .replace(/&#39;|&apos;/gi, \"'\")\n  .replace(/&#x27;/gi, \"'\")\n  .replace(/<[^>]+>/g, '')\n  .trim();\n\nconst tag = (item, name) => {\n  const match = item.match(\n    new RegExp(\n      `<${name}\\\\b[^>]*>([\\\\s\\\\S]*?)<\\\\/${name}>`,\n      'i'\n    )\n  );\n\n  return match ? decode(match[1]) : '';\n};\n\nconst items = [\n  ...xml.matchAll(\n    /<item\\b[^>]*>[\\s\\S]*?<\\/item>/gi\n  )\n].map(match => match[0]);\n\nconst normaliseUrl = (url) => {\n  try {\n    const parsed = new URL(url);\n    parsed.hash = '';\n    return parsed.toString().replace(/\\/$/, '');\n  } catch {\n    return String(url || '').trim();\n  }\n};\n\nconst companyWords = companyName\n  .toLowerCase()\n  .split(/[^a-z0-9]+/)\n  .filter(word => word.length >= 4);\n\nconst sources = [];\nconst findings = [];\nconst seenUrls = new Set();\nconst seenTitles = new Set();\n\nif (httpOk && hasFeed) {\n\n  for (\n    let index = 0;\n    index < items.length && findings.length < MAX_FINDINGS;\n    index++\n  ) {\n    const item = items[index];\n\n    const title = tag(item, 'title');\n    const description = tag(item, 'description')\n      .slice(0, MAX_DESCRIPTION_LENGTH);\n\n    const pubText = tag(item, 'pubDate');\n\n    const linkMatch = item.match(\n      /<link\\b[^>]*>([\\s\\S]*?)<\\/link>/i\n    );\n\n    const url = decode(linkMatch?.[1] || '');\n\n    const sourceMatch = item.match(\n      /<source\\b[^>]*>([\\s\\S]*?)<\\/source>/i\n    );\n\n    const publisher = sourceMatch\n      ? decode(sourceMatch[1])\n      : undefined;\n\n    if (!title || !url) continue;\n\n    const titleKey = title\n      .toLowerCase()\n      .replace(/[^a-z0-9]+/g, ' ')\n      .trim();\n\n    const urlKey = normaliseUrl(url);\n\n    if (seenUrls.has(urlKey) || seenTitles.has(titleKey)) {\n      continue;\n    }\n\n    const haystack =\n      `${title} ${description}`.toLowerCase();\n\n    const relevant =\n      haystack.includes(companyName.toLowerCase()) ||\n      companyWords.some(word => haystack.includes(word));\n\n    if (!relevant) continue;\n\n    seenUrls.add(urlKey);\n    seenTitles.add(titleKey);\n\n    let publishedAt;\n    let isStale = false;\n\n    if (pubText) {\n      const parsed = new Date(pubText);\n\n      if (!Number.isNaN(parsed.getTime())) {\n        publishedAt = parsed.toISOString();\n\n        isStale =\n          Date.now() - parsed.getTime() >\n          MAX_AGE_DAYS * 24 * 60 * 60 * 1000;\n      }\n    }\n\n    const sourceId = `rss_${findings.length + 1}`;\n    const findingId = `finding_${sourceId}`;\n\n    sources.push({\n      sourceId,\n      url,\n      title,\n      sourceType: 'google-news-rss',\n      ...(publisher ? { publisher } : {}),\n      ...(publishedAt ? { publishedAt } : {}),\n      retrievedAt,\n      accessible: true,\n      status: 'available',\n      ...(description ? { snippet: description } : {})\n    });\n\n    findings.push({\n      findingId,\n      sourceId,\n      title,\n      snippet: description,\n      ...(publishedAt ? { publishedAt } : {}),\n      evidenceType: 'fact',\n      isStale,\n      relevance: 'high'\n    });\n  }\n}\n\nconst sourceAccessible = httpOk && hasFeed;\n\nif (sources.length === 0) {\n  sources.push({\n    sourceId: 'rss_feed',\n    url: target.rssUrl,\n    title: 'Google News RSS',\n    sourceType: 'google-news-rss',\n    retrievedAt,\n    accessible: sourceAccessible,\n    status: sourceAccessible ? 'available' : 'unavailable',\n    ...(!sourceAccessible\n      ? {\n          unavailableReason: !httpOk\n            ? `RSS request returned HTTP ${statusCode}.`\n            : 'Response did not contain a valid RSS or Atom feed.'\n        }\n      : {}),\n    ...(sourceAccessible\n      ? { message: 'No relevant articles found.' }\n      : {})\n  });\n}\n\nreturn [{\n  json: {\n    ...target,\n    researchPart: {\n      sources,\n      findings,\n      collectedAt: retrievedAt,\n      status: sourceAccessible\n        ? findings.length > 0 ? 'completed' : 'empty'\n        : 'failed',\n      totalItemsReceived: items.length,\n      totalFindings: findings.length\n    }\n  }\n}];\n"
+      },
+      "id": "02d5675e-477e-445c-afc1-5d9e822cdad7",
+      "name": "Normalise Google News RSS",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.companyWebsiteUrl || '' }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "56944b07-c699-4cc1-84b9-7c7141c21cd9",
+      "name": "Retrieve Company Website",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst target = $('Build Research Targets').first().json;\nconst retrievedAt = new Date().toISOString();\nconst url = target.companyWebsiteUrl;\n\nconst raw = $json.data ?? $json.body ?? $json;\nconst html = typeof raw === 'string' ? raw : '';\n\nconst statusCode = Number(\n  $json.statusCode ?? $json.status ?? (html ? 200 : 0)\n);\n\nconst sources = [];\nconst findings = [];\n\nfunction decodeText(value) {\n  return String(value || '')\n    .replace(/&amp;/gi, '&')\n    .replace(/&lt;/gi, '<')\n    .replace(/&gt;/gi, '>')\n    .replace(/&quot;/gi, '\"')\n    .replace(/&#39;|&apos;/gi, \"'\")\n    .replace(/&#(\\d+);/g, (_, n) =>\n      String.fromCodePoint(Number(n))\n    )\n    .replace(/&#x([0-9a-f]+);/gi, (_, n) =>\n      String.fromCodePoint(parseInt(n, 16))\n    )\n    .trim();\n}\n\nfunction getMetaDescription(source) {\n  const tags = source.match(/<meta\\b[^>]*>/gi) || [];\n  const descriptions = [];\n\n  for (const tag of tags) {\n    const name = tag.match(\n      /\\b(?:name|property)\\s*=\\s*[\"']([^\"']+)[\"']/i\n    )?.[1]?.toLowerCase();\n\n    if (\n      name === 'description' ||\n      name === 'og:description'\n    ) {\n      const content = tag.match(\n        /\\bcontent\\s*=\\s*[\"']([\\s\\S]*?)[\"']/i\n      )?.[1];\n\n      if (content) {\n        descriptions.push(decodeText(content));\n      }\n    }\n  }\n\n  return descriptions.sort(\n    (a, b) => b.length - a.length\n  )[0] || '';\n}\n\nif (!url) {\n  sources.push({\n    sourceId: 'company_website',\n    url: '',\n    title: 'Company website',\n    sourceType: 'company-website',\n    retrievedAt,\n    accessible: false,\n    status: 'empty',\n    unavailableReason: 'No company website was provided.'\n  });\n\n} else if (statusCode >= 200 && statusCode < 300 && html) {\n\n  const title = decodeText(\n    html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]\n      ?.replace(/<[^>]*>/g, '')\n  ) || `${target.prospect.companyName} website`;\n\n  let snippet = getMetaDescription(html);\n\n  // Fallback to readable page text if metadata is missing.\n  if (!snippet) {\n    snippet = html\n      .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ' ')\n      .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, ' ')\n      .replace(/<noscript\\b[^>]*>[\\s\\S]*?<\\/noscript>/gi, ' ')\n      .replace(/<svg\\b[^>]*>[\\s\\S]*?<\\/svg>/gi, ' ')\n      .replace(/<[^>]+>/g, ' ')\n      .replace(/&nbsp;/gi, ' ')\n      .replace(/\\s+/g, ' ')\n      .trim();\n  }\n\n  snippet = decodeText(snippet).slice(0, 500);\n\n  const sourceId = 'company_' +\n    url.replace(/[^a-z0-9]/gi, '').slice(-20);\n\n  sources.push({\n    sourceId,\n    url,\n    title,\n    sourceType: 'company-website',\n    retrievedAt,\n    accessible: true,\n    status: 'available',\n    ...(snippet ? { snippet } : {})\n  });\n\n  findings.push({\n    findingId: `finding_${sourceId}`,\n    sourceId,\n    title,\n    snippet,\n    evidenceType: 'fact',\n    isStale: false,\n    relevance: 'medium'\n  });\n\n} else {\n  sources.push({\n    sourceId: 'company_website',\n    url,\n    title: 'Company website',\n    sourceType: 'company-website',\n    retrievedAt,\n    accessible: false,\n    status: 'unavailable',\n    unavailableReason:\n      `Website request returned HTTP ${statusCode || 'error'}.`\n  });\n}\n\nreturn [{\n  json: {\n    researchPart: {\n      sources,\n      findings\n    }\n  }\n}];\n"
+      },
+      "id": "028b640e-aafc-4f80-bca9-1b624e119b24",
+      "name": "Normalise Company Website",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1824,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const base = $('Build Research Targets').first().json;\nconst rssPart = $('Normalise Google News RSS').first().json.researchPart;\nconst websitePart = $('Normalise Company Website').first().json.researchPart;\nconst retrievedAt = new Date().toISOString();\n\nconst allSources = [...rssPart.sources, ...websitePart.sources];\nconst allFindings = [...rssPart.findings, ...websitePart.findings];\nconst sourceMap = new Map();\nconst findingMap = new Map();\n\nfor (const source of allSources) {\n  if (!source.url && source.sourceType === 'company-website') continue;\n  const key = String(source.url || source.sourceId).trim().toLowerCase();\n  if (!sourceMap.has(key)) sourceMap.set(key, source);\n}\nfor (const finding of allFindings) {\n  const source = allSources.find((item) => item.sourceId === finding.sourceId);\n  const titleKey = String(finding.title || '').toLowerCase().replace(/[^a-z0-9]+/gi, ' ').trim();\n  const urlKey = String(source?.url || '').toLowerCase();\n  const key = urlKey ? `url:${urlKey}` : `title:${titleKey}`;\n  if (titleKey && !findingMap.has(key)) findingMap.set(key, finding);\n}\n\nconst sources = [...sourceMap.values()].filter((source) => source.status !== 'empty');\nconst findings = [...findingMap.values()].map((finding) => {\n  if (!finding.publishedAt) return finding;\n  const age = Date.now() - new Date(finding.publishedAt).getTime();\n  return { ...finding, isStale: age > 365 * 24 * 60 * 60 * 1000 };\n});\n\nconst rssSource = allSources.find((source) => source.sourceType === 'google-news-rss');\nconst websiteSource = allSources.find((source) => source.sourceType === 'company-website');\nconst rssAvailable = rssSource?.status === 'available';\nconst websiteProvided = Boolean(base.companyWebsiteUrl);\nconst websiteAvailable = websiteSource?.status === 'available';\nconst unavailableCount = allSources.filter((source) => source.status === 'unavailable').length;\n\nlet status = 'empty';\nlet message = 'No usable public research findings were found.';\nif (findings.length > 0) {\n  const degraded = unavailableCount > 0 || (websiteProvided && !websiteAvailable);\n  status = degraded ? 'partial' : 'completed';\n  message = status === 'partial' ? 'Some research sources were unavailable; usable findings were returned.' : 'Public research findings were collected.';\n} else if (rssSource?.status === 'unavailable' && (!websiteProvided || websiteSource?.status === 'unavailable')) {\n  status = 'failed';\n  message = 'The attempted public research sources were unavailable.';\n} else if (unavailableCount === 0) {\n  status = 'empty';\n  message = 'The research sources returned no usable findings.';\n}\n\nreturn [{ json: {\n  success: true,\n  run_id: base.run_id,\n  status: 'accepted',\n  prospect: base.prospect,\n  current_stage: 'research-cleaning',\n  message,\n  created_at: base.created_at,\n  research: { status, sources, findings, collectedAt: retrievedAt, message }\n} }];"
+      },
+      "id": "21482078-3a35-4e8c-bd72-453a5e9cac9e",
+      "name": "Clean and Prepare Research",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2048,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const SIGNAL_RULES = [\n    {\n        type: 'acquisition',\n        eventPattern: /\\b(?:acquires?|acquired|acquisition of|merger with|merges with|to acquire)\\b/gi,\n        impact: 'The reported acquisition or merger may change the company\\'s scale, operating model, or priorities.',\n        opportunity: 'A human could ask whether the reported transaction creates new integration or operating needs.',\n    },\n    {\n        type: 'funding',\n        eventPattern: /\\b(?:funding round|secures? funding|funding secured|raises?\\s+(?:[$€£₹]|rs\\.?\\s*)?\\d[\\d,.]*(?:\\s*(?:million|billion|mn|bn|crore|lakh))?|raised\\s+(?:[$€£₹]|rs\\.?\\s*)?\\d[\\d,.]*(?:\\s*(?:million|billion|mn|bn|crore|lakh))?|series\\s+[a-f]\\b|raised capital)\\b/gi,\n        impact: 'The reported funding may provide resources for growth or investment; the specific use of funds is not assumed.',\n        opportunity: 'A human could ask whether the reported funding changes near-term investment priorities.',\n    },\n    {\n        type: 'leadership-change',\n        eventPattern: /\\b(?:appoints?|appointed|names?\\s+.{1,60}\\s+as\\s+(?:chief|ceo|cfo|cto|president|director)|steps down as|resigns as|joins as\\s+(?:chief|ceo|cfo|cto|president|director))\\b/gi,\n        impact: 'A reported leadership change may affect decision-making or strategic priorities.',\n        opportunity: 'A human could ask whether the leadership transition has changed the team\\'s priorities.',\n    },\n    {\n        type: 'product-launch',\n        eventPattern: /\\b(?:(?:launch(?:es|ed)?|unveils?|introduces?|rolls out)\\b.{0,80}\\b(?:product|service|platform|app|solution|offering|model|feature|product line)\\b|launch of\\b.{0,80}\\b(?:product|service|platform|app|solution|offering|model|feature|product line)\\b)/gi,\n        impact: 'A reported launch may create new operational or go-to-market requirements.',\n        opportunity: 'A human could ask what operational capabilities are needed to support the launch.',\n    },\n    {\n        type: 'market-expansion',\n        eventPattern: /\\b(?:expands? into|expands? .{1,80}\\b(?:market|region|facility|warehouse|gateway|hub|office|center)|expansion into|opens? (?:a )?(?:new )?(?:facility|warehouse|gateway|hub|office|center)|new (?:market|region|facility|warehouse|gateway|hub))\\b/gi,\n        impact: 'A reported expansion may increase geographic or operational complexity.',\n        opportunity: 'A human could ask how the company plans to support operations in the reported new market or location.',\n    },\n    {\n        type: 'hiring',\n        eventPattern: /\\b(?:hiring|recruits?|recruiting|recruitment|plans to hire|adds? \\d[\\d,]* jobs|creates? \\d[\\d,]* jobs)\\b/gi,\n        impact: 'The reported hiring activity may indicate workforce growth or changing capacity requirements.',\n        opportunity: 'A human could ask whether workforce growth is changing onboarding or operational coordination needs.',\n    },\n    {\n        type: 'partnership',\n        eventPattern: /\\b(?:partners? with|partnership with|strategic alliance with|collaborates? with)\\b/gi,\n        impact: 'The reported partnership may introduce new coordination or integration requirements.',\n        opportunity: 'A human could ask how the organizations will coordinate the reported partnership.',\n    },\n    {\n        type: 'operational-challenge',\n        eventPattern: /\\b(?:disruptions?|delays?|shortages?|shutdowns?|service outage|operational challenge|supply chain disruption)\\b/gi,\n        impact: 'The report describes an operational challenge that may affect service delivery or execution.',\n        opportunity: 'A human could ask whether the reported challenge is ongoing and what operational support is useful.',\n    },\n    {\n        type: 'technology-adoption',\n        eventPattern: /\\b(?:(?:adopts?|deploys?|implements?|rolls out|migrates? to)\\s+(?:a\\s+|an\\s+|new\\s+)?(?:AI|artificial intelligence|automation|cloud|technology|platform|software|system)|AI implementation)\\b/gi,\n        impact: 'The report indicates technology adoption that may change workflows or systems.',\n        opportunity: 'A human could ask how the reported technology change affects existing workflows.',\n    },\n    {\n        type: 'strategic-initiative',\n        eventPattern: /\\b(?:announces? (?:a )?strategic initiative|launches? (?:a )?strategic plan|strategic initiative to|enters? (?:a )?new business segment)\\b/gi,\n        impact: 'The stated initiative may change business priorities; its results are not assumed.',\n        opportunity: 'A human could ask which operational priorities support the announced initiative.',\n    },\n];\nconst normaliseText = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nfunction canonicalUrl(value) {\n    try {\n        const url = new URL(value);\n        if (url.protocol !== 'http:' && url.protocol !== 'https:')\n            return null;\n        url.hash = '';\n        for (const key of [...url.searchParams.keys()]) {\n            if (/^(utm_.+|gclid|fbclid)$/i.test(key))\n                url.searchParams.delete(key);\n        }\n        url.pathname = url.pathname.replace(/\\/+$/, '') || '/';\n        return url.toString().replace(/\\/$/, '').toLowerCase();\n    }\n    catch {\n        return null;\n    }\n}\nfunction containsCompany(text, companyName) {\n    const normalText = ` ${normaliseText(text)} `;\n    const normalCompany = normaliseText(companyName);\n    if (!normalCompany)\n        return false;\n    return normalText.includes(` ${normalCompany} `);\n}\nfunction makeInference(statement, reasoning, findingId) {\n    return {\n        statement,\n        classification: 'inference',\n        reasoning,\n        evidenceIds: [findingId],\n    };\n}\n/** Deterministic heuristic score (0-92), not a probability or calibrated confidence estimate. */\nfunction calculateConfidence(input) {\n    let score = input.titleHasEvent ? 58 : input.descriptionHasEvent ? 38 : 0;\n    score += input.companyInTitle ? 20 : input.companyInDescription ? 12 : 0;\n    score += input.freshness === 'fresh' ? 8 : input.freshness === 'stale' ? -25 : 0;\n    return Math.max(0, Math.min(92, score));\n}\n/** Deterministic evidence-fit heuristic (0-100); not prospect/product fit. */\nfunction calculateEvidenceRelevance(input) {\n    let score = input.titleHasEvent ? 55 : input.descriptionHasEvent ? 35 : 0;\n    score += input.companyInTitle ? 20 : input.companyInDescription ? 12 : 0;\n    score += input.descriptionHasEvent ? 15 : 0;\n    score += input.freshness === 'fresh' ? 10 : input.freshness === 'stale' ? -30 : 0;\n    return Math.max(0, Math.min(100, score));\n}\nfunction getFreshness(finding, detectedAt) {\n    if (finding.isStale)\n        return 'stale';\n    if (!finding.publishedAt)\n        return 'unknown';\n    const publishedTime = Date.parse(finding.publishedAt);\n    const detectedTime = Date.parse(detectedAt);\n    if (!Number.isFinite(publishedTime) || !Number.isFinite(detectedTime))\n        return 'unknown';\n    return detectedTime - publishedTime > 180 * 24 * 60 * 60 * 1000 ? 'stale' : 'fresh';\n}\nfunction extractBusinessSignals(input) {\n    const extractedAt = input.detectedAt ?? new Date().toISOString();\n    const companyName = input.companyName.trim();\n    const sourcesById = new Map(input.sources.map((source) => [source.sourceId, source]));\n    const seenFindingTitles = new Set();\n    const seenEvents = new Set();\n    const signals = [];\n    if (input.researchStatus === 'failed') {\n        return {\n            status: 'failed',\n            signals,\n            extractedAt,\n            message: 'Research collection failed; no findings were classified.',\n        };\n    }\n    if (!companyName || input.findings.length === 0) {\n        return {\n            status: 'empty',\n            signals,\n            extractedAt,\n            message: companyName ? 'Research has no findings to classify.' : 'Company name is required for signal extraction.',\n        };\n    }\n    for (const finding of input.findings) {\n        if (finding.evidenceType !== 'fact')\n            continue;\n        const source = sourcesById.get(finding.sourceId);\n        const sourceUrl = source ? canonicalUrl(source.url) : null;\n        if (!source || !sourceUrl || !source.accessible || source.status !== 'available')\n            continue;\n        const title = finding.title.trim();\n        const snippet = finding.snippet.trim();\n        if (!title && !snippet)\n            continue;\n        const titleKey = normaliseText(title);\n        if (titleKey && seenFindingTitles.has(titleKey))\n            continue;\n        const matches = removeOverlappingMatches([\n            ...findEventMatches(title, companyName, 'title'),\n            ...findEventMatches(snippet, companyName, 'description'),\n        ]);\n        const emittedForFinding = new Set();\n        const freshness = getFreshness(finding, extractedAt);\n        for (const match of matches) {\n            const eventSentenceKey = normaliseText(match.sentence);\n            const eventInFindingKey = `${match.rule.type}|${eventSentenceKey}`;\n            if (emittedForFinding.has(eventInFindingKey))\n                continue;\n            const eventKey = `${sourceUrl}|${eventInFindingKey}`;\n            if (seenEvents.has(eventKey))\n                continue;\n            const titleHasEvent = match.titleHasEvent;\n            const descriptionHasEvent = match.descriptionHasEvent;\n            const companyInTitle = titleHasEvent;\n            const companyInDescription = descriptionHasEvent;\n            const reason = `Classified as ${match.rule.type} because the explicit event phrase \"${match.phrase}\" and the company name occur in the same ${match.field === 'title' ? 'headline' : 'description'} sentence.`;\n            const evidence = [{\n                    findingId: finding.findingId,\n                    sourceId: finding.sourceId,\n                    sourceUrl: source.url,\n                    title: finding.title,\n                    snippet: finding.snippet,\n                    publishedAt: finding.publishedAt,\n                    evidenceType: 'fact',\n                }];\n            signals.push({\n                signalId: `signal_${finding.findingId}_${match.rule.type}_${signals.length + 1}`.replace(/[^a-z0-9_-]/gi, '_'),\n                signalType: match.rule.type,\n                title: finding.title,\n                description: finding.snippet,\n                companyName,\n                evidence,\n                sourceId: finding.sourceId,\n                sourceUrl: source.url,\n                publishedAt: finding.publishedAt,\n                detectedAt: extractedAt,\n                // This deterministic heuristic measures event/evidence fit, not prospect/product fit or probability.\n                relevanceScore: calculateEvidenceRelevance({ titleHasEvent, descriptionHasEvent, companyInTitle, companyInDescription, freshness }),\n                confidenceScore: calculateConfidence({ titleHasEvent, descriptionHasEvent, companyInTitle, companyInDescription, freshness }),\n                businessImpact: makeInference(match.rule.impact, `This is a possible implication of the reported ${match.rule.type} event; it is not stated as a verified company fact.`, finding.findingId),\n                recommendedOpportunity: makeInference(match.rule.opportunity, `This is a suggested human-review question derived from the event category, not a claim about a confirmed company need.`, finding.findingId),\n                classificationReason: reason,\n                isStale: freshness === 'stale',\n            });\n            emittedForFinding.add(eventInFindingKey);\n            seenEvents.add(eventKey);\n        }\n        if (matches.length && titleKey)\n            seenFindingTitles.add(titleKey);\n    }\n    return {\n        status: signals.length\n            ? input.researchStatus === 'partial' ? 'partial' : 'completed'\n            : 'empty',\n        signals,\n        extractedAt,\n        message: signals.length\n            ? `Extracted ${signals.length} evidence-backed business signal${signals.length === 1 ? '' : 's'}.`\n            : 'No findings met the company-association and concrete-event evidence requirements.',\n    };\n}\nfunction companySubjectPattern(companyName) {\n    const words = normaliseText(companyName).split(' ').filter(Boolean);\n    if (!words.length)\n        return null;\n    const escaped = words.map((word) => word.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&'));\n    return new RegExp(`(^|[^a-z0-9])(${escaped.join('[^a-z0-9]+')})(?=$|[^a-z0-9])`, 'gi');\n}\nfunction sentenceSegments(value) {\n    return value.split(/(?<=[.!?;])\\s+|[\\r\\n]+/).map((part) => part.trim()).filter(Boolean);\n}\nfunction companyPrecedesEvent(sentence, companyName, eventIndex) {\n    const pattern = companySubjectPattern(companyName);\n    if (!pattern)\n        return false;\n    const matches = [...sentence.matchAll(pattern)];\n    const preceding = matches.filter((match) => (match.index ?? Number.POSITIVE_INFINITY) < eventIndex);\n    const companyMatch = preceding.at(-1);\n    if (!companyMatch || companyMatch.index === undefined)\n        return false;\n    const companyEnd = companyMatch.index + companyMatch[0].length;\n    const gap = sentence.slice(companyEnd, eventIndex);\n    if (gap.length > 110)\n        return false;\n    if (/\\b(?:while|whereas|but|however|although|rival|competitor|subsidiary|affiliate|partner|customer|supplier|another|other)\\b/i.test(gap))\n        return false;\n    return true;\n}\nfunction findEventMatches(text, companyName, field) {\n    const matches = [];\n    for (const sentence of sentenceSegments(text)) {\n        for (const rule of SIGNAL_RULES) {\n            for (const match of sentence.matchAll(rule.eventPattern)) {\n                const index = match.index ?? -1;\n                if (index < 0 || !companyPrecedesEvent(sentence, companyName, index))\n                    continue;\n                const candidate = {\n                    rule,\n                    phrase: match[0],\n                    sentence,\n                    field,\n                    start: index,\n                    end: index + match[0].length,\n                    titleHasEvent: field === 'title',\n                    descriptionHasEvent: field === 'description',\n                };\n                const overlapsHigherPriority = matches.some((existing) => existing.field === candidate.field &&\n                    existing.sentence === candidate.sentence &&\n                    candidate.start < existing.end && candidate.end > existing.start);\n                if (!overlapsHigherPriority)\n                    matches.push(candidate);\n            }\n        }\n    }\n    return matches;\n}\nfunction removeOverlappingMatches(matches) {\n    const selected = [];\n    for (const candidate of matches) {\n        const overlaps = selected.some((existing) => existing.field === candidate.field &&\n            existing.sentence === candidate.sentence &&\n            candidate.start < existing.end && candidate.end > existing.start);\n        if (overlaps)\n            continue;\n        selected.push(candidate);\n    }\n    return selected;\n}\n\n\nconst research = $json.research || {};\nconst result = extractBusinessSignals({\n  companyName: String($json.prospect?.companyName || ''),\n  findings: Array.isArray(research.findings) ? research.findings : [],\n  sources: Array.isArray(research.sources) ? research.sources : [],\n  detectedAt: new Date().toISOString(),\n  researchStatus: research.status\n});\n\nreturn [{ json: {\n  ...$json,\n  signals: result.signals,\n  signalExtraction: result,\n  current_stage: 'signal-extraction',\n  message: result.message\n} }];"
+      },
+      "id": "681ae809-6647-4981-9279-96f0ba8da830",
+      "name": "Extract and Classify Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2280,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Input Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Validation": {
+      "main": [
+        [
+          {
+            "node": "Valid Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Input": {
+      "main": [
+        [
+          {
+            "node": "Generate Unique Run ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Unique Run ID": {
+      "main": [
+        [
+          {
+            "node": "Build Research Targets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Structured Response": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Validation Error": {
+      "main": [
+        [
+          {
+            "node": "Respond Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Research Targets": {
+      "main": [
+        [
+          {
+            "node": "Collect Google News RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Google News RSS": {
+      "main": [
+        [
+          {
+            "node": "Normalise Google News RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise Google News RSS": {
+      "main": [
+        [
+          {
+            "node": "Retrieve Company Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Company Website": {
+      "main": [
+        [
+          {
+            "node": "Normalise Company Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise Company Website": {
+      "main": [
+        [
+          {
+            "node": "Clean and Prepare Research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean and Prepare Research": {
+      "main": [
+        [
+          {
+            "node": "Extract and Classify Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract and Classify Signals": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7a6ef6e7-dbbc-4dc3-9aa7-1fa1cb897c33",
+  "meta": {
+    "instanceId": "4d4412417a86b705e74148393bee382a2fe9adb8c874cb0e1afa732964c7c20e"
+  },
+  "nodeGroups": [],
+  "id": "bJqt7zTwxjbxI6eP",
+  "tags": []
+}

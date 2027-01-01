@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit && npm run test:ui",
+    "test:unit": "tsx --test ../shared/prospect-pipeline.test.mjs ../shared/signal-extraction.test.mjs",
+    "test:ui": "tsx --test tests/review-workspace.test.tsx",
+    "webhook:local": "node ../scripts/run-m4-workflow-local.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -17,12 +21,17 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
+    "jsdom": "^26.1.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.0",
     "typescript": "^5"
   }
 }

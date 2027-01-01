@@ -1,4 +1,5 @@
 import { ProspectForm } from '@/components/prospects/prospect-form';
+import { SyntheticDemoPanel } from '@/components/prospects/synthetic-demo-panel';
 
 export default function NewProspectPage() {
   return (
@@ -9,6 +10,7 @@ export default function NewProspectPage() {
         <p className="mt-2 text-[13px] text-[#858992]">Add the context needed for evidence-based outreach preparation.</p>
       </div>
       <ProspectForm />
+      <SyntheticDemoPanel />
     </div>
   );
 }

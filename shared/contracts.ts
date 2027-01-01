@@ -39,23 +39,90 @@ export interface ResearchFinding {
   relevance: 'high' | 'medium' | 'low';
 }
 
+export type SignalType =
+  | 'market-expansion'
+  | 'hiring'
+  | 'leadership-change'
+  | 'product-launch'
+  | 'funding'
+  | 'partnership'
+  | 'operational-challenge'
+  | 'technology-adoption'
+  | 'acquisition'
+  | 'strategic-initiative';
+
+export type SignalExtractionStatus = 'completed' | 'partial' | 'empty' | 'failed';
+
+export interface SignalEvidence {
+  findingId: string;
+  sourceId: string;
+  sourceUrl: string;
+  title: string;
+  snippet: string;
+  publishedAt?: string;
+  evidenceType: 'fact';
+}
+
+export interface InferredStatement {
+  statement: string;
+  classification: 'inference';
+  reasoning: string;
+  evidenceIds: string[];
+}
+
 export interface BusinessSignal {
   signalId: string;
-  summary: string;
-  implication: string;
-  evidenceIds: string[];
-  evidenceType: EvidenceType;
-  recency: 'recent' | 'dated' | 'unknown';
+  signalType: SignalType;
+  title: string;
+  description: string;
+  companyName: string;
+  evidence: SignalEvidence[];
+  sourceId: string;
+  sourceUrl: string;
+  publishedAt?: string;
+  detectedAt: string;
+  /** Deterministic evidence/event-fit heuristic (0-100), not probability or prospect-fit. */
+  relevanceScore: number;
+  /** Deterministic evidence-strength heuristic (0-100), not calibrated probability. */
+  confidenceScore: number;
+  businessImpact: InferredStatement;
+  recommendedOpportunity: InferredStatement;
+  classificationReason: string;
+  isStale: boolean;
+}
+
+export interface SignalExtractionResult {
+  status: SignalExtractionStatus;
+  signals: BusinessSignal[];
+  extractedAt: string;
+  message: string;
+}
+
+export type SignalFitStatus = 'high-fit' | 'medium-fit' | 'low-fit' | 'insufficient-evidence';
+
+export interface SignalComponentScores {
+  businessProblemAlignment: number;
+  productValuePropositionAlignment: number;
+  signalRelevance: number;
+  evidenceConfidence: number;
 }
 
 export interface SignalScore {
-  selectedSignalId: string;
-  score: number;
-  productRelevance: number;
-  roleRelevance: number;
-  evidenceStrength: number;
-  recency: number;
+  signalId: string;
+  overallScore: number;
+  componentScores: SignalComponentScores;
   explanation: string;
+  matchedProblem: string | null;
+  suggestedOpportunity: string;
+  evidenceReferences: SignalEvidence[];
+  fitStatus: SignalFitStatus;
+}
+
+export interface SignalScoringResult {
+  status: 'scored' | 'insufficient-evidence';
+  scores: SignalScore[];
+  strongestSignalId?: string;
+  message: string;
 }
 
 export interface EmailDraft {
@@ -66,8 +133,30 @@ export interface EmailDraft {
   callToAction: string;
   body: string;
   evidenceIds: string[];
+  personalisationBasis: string;
+  usedSignalIds: string[];
+  evidenceReferences: SignalEvidence[];
+  generationStatus: 'personalized' | 'generic';
   generationMode: 'ai' | 'deterministic-fallback';
 }
+
+export interface EmailGenerationResult {
+  status: 'generated' | 'insufficient-evidence';
+  draft?: EmailDraft;
+  message: string;
+}
+
+export type ClaimStatus = 'supported' | 'partially-supported' | 'unsupported' | 'unverifiable';
+
+export interface EmailClaimAssessment {
+  claimText: string;
+  status: ClaimStatus;
+  supportingEvidenceIds: string[];
+  supportingSourceUrls: string[];
+  explanation: string;
+}
+
+export type ClaimValidationStatus = 'supported' | 'partially-supported' | 'unsupported' | 'unverifiable';
 
 export interface ValidationIssue {
   code: 'unsupported_claim' | 'stale_research' | 'source_inaccessible' | 'generic_message' | 'conflicting_evidence' | 'weak_evidence';
@@ -79,9 +168,30 @@ export interface ValidationIssue {
 export interface ValidationResult {
   isValid: boolean;
   isReviewReady: boolean;
+  claims: EmailClaimAssessment[];
+  totalClaims: number;
+  supportedClaims: number;
+  partiallySupportedClaims: number;
+  unsupportedClaims: number;
+  unverifiableClaims: number;
+  validationStatus: ClaimValidationStatus;
   issues: ValidationIssue[];
+  warnings: string[];
   checkedClaimIds: string[];
   validatedAt: string;
+}
+
+export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
+
+export interface ReviewApproval {
+  approvalId: string;
+  runId: string;
+  approvalStatus: ApprovalStatus;
+  reviewedEmail: EmailDraft | null;
+  validationStatus: ClaimValidationStatus | null;
+  approvedAt?: string;
+  updatedAt: string;
+  reviewer?: string;
 }
 
 export interface WorkflowError {
@@ -122,10 +232,13 @@ export interface WorkflowRun {
   sources: ResearchSource[];
   findings: ResearchFinding[];
   signals: BusinessSignal[];
+  signalExtraction?: SignalExtractionResult;
   selectedSignal?: BusinessSignal;
-  score?: SignalScore;
+  signalScoring?: SignalScoringResult;
   emailDraft?: EmailDraft;
+  emailGeneration?: EmailGenerationResult;
   validation?: ValidationResult;
+  approval?: ReviewApproval;
   reviewStatus: ReviewStatus;
   error?: WorkflowError;
   research?: ResearchCollectionResult;

@@ -20,7 +20,7 @@ flowchart LR
 2. **Research collection** — retrieve public company evidence and preserve source metadata.
 3. **Research cleaning** — deduplicate, date-normalise, filter stale or irrelevant evidence.
 4. **Signal extraction** — separate facts from inferences and associate implications with evidence.
-5. **Relevance scoring** — calculate a transparent 0–10 score and explanation.
+5. **Relevance scoring** — calculate a transparent 0–100 score and explanation.
 6. **Personalisation** — generate an editable email draft from approved evidence.
 7. **Validation** — check claims, source availability, recency, and relevance.
 8. **Persistence** — save immutable run data and review state through an implementation-independent repository.

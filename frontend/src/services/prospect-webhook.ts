@@ -1,4 +1,4 @@
-import type { ProspectInput } from '../../../shared/contracts';
+import type { BusinessSignal, ProspectInput, ResearchCollectionResult, SignalExtractionResult } from '../../../shared/contracts';
 
 export interface ProspectWebhookSuccess {
   success: true;
@@ -8,6 +8,9 @@ export interface ProspectWebhookSuccess {
   current_stage: string;
   message: string;
   created_at: string;
+  research?: ResearchCollectionResult;
+  signals?: BusinessSignal[];
+  signalExtraction?: SignalExtractionResult;
 }
 
 export interface ProspectWebhookValidationError {
@@ -33,10 +36,11 @@ export class ProspectWebhookError extends Error {
 }
 
 export async function submitProspectToWebhook(input: ProspectInput): Promise<ProspectWebhookSuccess> {
-  const webhookUrl = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL?.trim();
+  const webhookUrl = process.env.NEXT_PUBLIC_N8N_M4_WEBHOOK_URL?.trim()
+    || process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL?.trim();
 
   if (!webhookUrl) {
-    throw new ProspectWebhookError('Webhook URL is not configured. Set NEXT_PUBLIC_N8N_WEBHOOK_URL.', 0);
+    throw new ProspectWebhookError('Webhook URL is not configured. Set NEXT_PUBLIC_N8N_M4_WEBHOOK_URL first, and NEXT_PUBLIC_N8N_WEBHOOK_URL as a fallback.', 0);
   }
 
   const payload: ProspectInput = {

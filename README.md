@@ -4,9 +4,26 @@ Independent AI Solutions Associate case-study prototype. It prepares evidence-ba
 
 ## Repository state
 
-This is **Milestone 0**: repository structure and architecture only. There is no runnable application yet.
+Milestones 2-8 are implemented: prospect input, public research, signal extraction, fit scoring, email draft, claim validation and human approval. See `docs/WORKFLOW.md` for behaviour and limits.
 
-## Planned structure
+## Run it
+
+From `frontend/`, in PowerShell:
+
+```powershell
+npm install
+npm run webhook:local   # terminal 1: runs the exported M4 workflow locally
+```
+
+```powershell
+# terminal 2
+$env:NEXT_PUBLIC_N8N_M4_WEBHOOK_URL="http://127.0.0.1:5679/webhook/zamp-prospect-intelligence-milestone-4"
+npm run dev
+```
+
+To use n8n instead, import and activate the Milestone 4 workflow and set the variable to its production URL.
+
+## Structure
 
 - `frontend/` — Next.js UI and client-side data-access adapters.
 - `n8n/` — importable n8n workflow exports and workflow documentation.
@@ -30,4 +47,4 @@ This is **Milestone 0**: repository structure and architecture only. There is no
 - Git
 - An n8n instance for Milestone 2 and later
 
-No dependencies or secrets are configured in Milestone 0.
+No paid API or secret is required.

@@ -50,37 +50,115 @@
         "relevance": { "enum": ["high", "medium", "low"] }
       }
     },
-    "BusinessSignal": {
+    "SignalType": {
+      "enum": ["market-expansion", "hiring", "leadership-change", "product-launch", "funding", "partnership", "operational-challenge", "technology-adoption", "acquisition", "strategic-initiative"]
+    },
+    "SignalEvidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["signalId", "summary", "implication", "evidenceIds", "evidenceType", "recency"],
+      "required": ["findingId", "sourceId", "sourceUrl", "title", "snippet", "evidenceType"],
       "properties": {
-        "signalId": { "type": "string" },
-        "summary": { "type": "string" },
-        "implication": { "type": "string" },
-        "evidenceIds": { "type": "array", "items": { "type": "string" } },
-        "evidenceType": { "enum": ["fact", "inference"] },
-        "recency": { "enum": ["recent", "dated", "unknown"] }
+        "findingId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "sourceUrl": { "type": "string", "format": "uri" },
+        "title": { "type": "string" },
+        "snippet": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "evidenceType": { "const": "fact" }
+      }
+    },
+    "SignalFitStatus": {
+      "enum": ["high-fit", "medium-fit", "low-fit", "insufficient-evidence"]
+    },
+    "SignalComponentScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["businessProblemAlignment", "productValuePropositionAlignment", "signalRelevance", "evidenceConfidence"],
+      "properties": {
+        "businessProblemAlignment": { "type": "number", "minimum": 0, "maximum": 100 },
+        "productValuePropositionAlignment": { "type": "number", "minimum": 0, "maximum": 100 },
+        "signalRelevance": { "type": "number", "minimum": 0, "maximum": 100 },
+        "evidenceConfidence": { "type": "number", "minimum": 0, "maximum": 100 }
       }
     },
     "SignalScore": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["selectedSignalId", "score", "productRelevance", "roleRelevance", "evidenceStrength", "recency", "explanation"],
+      "required": ["signalId", "overallScore", "componentScores", "explanation", "matchedProblem", "suggestedOpportunity", "evidenceReferences", "fitStatus"],
       "properties": {
-        "selectedSignalId": { "type": "string" },
-        "score": { "type": "number", "minimum": 0, "maximum": 10 },
-        "productRelevance": { "type": "number", "minimum": 0, "maximum": 10 },
-        "roleRelevance": { "type": "number", "minimum": 0, "maximum": 10 },
-        "evidenceStrength": { "type": "number", "minimum": 0, "maximum": 10 },
-        "recency": { "type": "number", "minimum": 0, "maximum": 10 },
-        "explanation": { "type": "string" }
+        "signalId": { "type": "string" },
+        "overallScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "componentScores": { "$ref": "#/$defs/SignalComponentScores" },
+        "explanation": { "type": "string" },
+        "matchedProblem": { "type": ["string", "null"] },
+        "suggestedOpportunity": { "type": "string" },
+        "evidenceReferences": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/SignalEvidence" } },
+        "fitStatus": { "$ref": "#/$defs/SignalFitStatus" }
+      }
+    },
+    "SignalScoringResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "scores", "message"],
+      "properties": {
+        "status": { "enum": ["scored", "insufficient-evidence"] },
+        "scores": { "type": "array", "items": { "$ref": "#/$defs/SignalScore" } },
+        "strongestSignalId": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    },
+    "InferredStatement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "classification", "reasoning", "evidenceIds"],
+      "properties": {
+        "statement": { "type": "string" },
+        "classification": { "const": "inference" },
+        "reasoning": { "type": "string" },
+        "evidenceIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "BusinessSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signalId", "signalType", "title", "description", "companyName", "evidence", "sourceId", "sourceUrl", "detectedAt", "relevanceScore", "confidenceScore", "businessImpact", "recommendedOpportunity", "classificationReason", "isStale"],
+      "properties": {
+        "signalId": { "type": "string" },
+        "signalType": { "$ref": "#/$defs/SignalType" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "companyName": { "type": "string" },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/SignalEvidence" } },
+        "sourceId": { "type": "string" },
+        "sourceUrl": { "type": "string", "format": "uri" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "detectedAt": { "type": "string", "format": "date-time" },
+        "relevanceScore": { "type": "number", "minimum": 0, "maximum": 100 },
+        "confidenceScore": { "type": "number", "minimum": 0, "maximum": 100 },
+        "businessImpact": { "$ref": "#/$defs/InferredStatement" },
+        "recommendedOpportunity": { "$ref": "#/$defs/InferredStatement" },
+        "classificationReason": { "type": "string" },
+        "isStale": { "type": "boolean" }
+      }
+    },
+    "SignalExtractionStatus": {
+      "enum": ["completed", "partial", "empty", "failed"]
+    },
+    "SignalExtractionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "signals", "extractedAt", "message"],
+      "properties": {
+        "status": { "$ref": "#/$defs/SignalExtractionStatus" },
+        "signals": { "type": "array", "items": { "$ref": "#/$defs/BusinessSignal" } },
+        "extractedAt": { "type": "string", "format": "date-time" },
+        "message": { "type": "string" }
       }
     },
     "EmailDraft": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["subject", "opening", "observation", "valueProposition", "callToAction", "body", "evidenceIds", "generationMode"],
+      "required": ["subject", "opening", "observation", "valueProposition", "callToAction", "body", "evidenceIds", "personalisationBasis", "usedSignalIds", "evidenceReferences", "generationStatus", "generationMode"],
       "properties": {
         "subject": { "type": "string" },
         "opening": { "type": "string" },
@@ -89,16 +167,52 @@
         "callToAction": { "type": "string" },
         "body": { "type": "string" },
         "evidenceIds": { "type": "array", "items": { "type": "string" } },
+        "personalisationBasis": { "type": "string" },
+        "usedSignalIds": { "type": "array", "items": { "type": "string" } },
+        "evidenceReferences": { "type": "array", "items": { "$ref": "#/$defs/SignalEvidence" } },
+        "generationStatus": { "enum": ["personalized", "generic"] },
         "generationMode": { "enum": ["ai", "deterministic-fallback"] }
+      }
+    },
+    "EmailGenerationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "message"],
+      "properties": {
+        "status": { "enum": ["generated", "insufficient-evidence"] },
+        "draft": { "$ref": "#/$defs/EmailDraft" },
+        "message": { "type": "string" }
+      }
+    },
+    "ClaimStatus": {
+      "enum": ["supported", "partially-supported", "unsupported", "unverifiable"]
+    },
+    "EmailClaimAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claimText", "status", "supportingEvidenceIds", "supportingSourceUrls", "explanation"],
+      "properties": {
+        "claimText": { "type": "string" },
+        "status": { "$ref": "#/$defs/ClaimStatus" },
+        "supportingEvidenceIds": { "type": "array", "items": { "type": "string" } },
+        "supportingSourceUrls": { "type": "array", "items": { "type": "string", "format": "uri" } },
+        "explanation": { "type": "string" }
       }
     },
     "ValidationResult": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["isValid", "isReviewReady", "issues", "checkedClaimIds", "validatedAt"],
+      "required": ["isValid", "isReviewReady", "claims", "totalClaims", "supportedClaims", "partiallySupportedClaims", "unsupportedClaims", "unverifiableClaims", "validationStatus", "issues", "warnings", "checkedClaimIds", "validatedAt"],
       "properties": {
         "isValid": { "type": "boolean" },
         "isReviewReady": { "type": "boolean" },
+        "claims": { "type": "array", "items": { "$ref": "#/$defs/EmailClaimAssessment" } },
+        "totalClaims": { "type": "integer", "minimum": 0 },
+        "supportedClaims": { "type": "integer", "minimum": 0 },
+        "partiallySupportedClaims": { "type": "integer", "minimum": 0 },
+        "unsupportedClaims": { "type": "integer", "minimum": 0 },
+        "unverifiableClaims": { "type": "integer", "minimum": 0 },
+        "validationStatus": { "$ref": "#/$defs/ClaimStatus" },
         "issues": {
           "type": "array",
           "items": {
@@ -113,6 +227,7 @@
             }
           }
         },
+        "warnings": { "type": "array", "items": { "type": "string" } },
         "checkedClaimIds": { "type": "array", "items": { "type": "string" } },
         "validatedAt": { "type": "string", "format": "date-time" }
       }
@@ -126,6 +241,21 @@
         "severity": { "enum": ["warning", "error"] },
         "message": { "type": "string" },
         "affectedEvidenceIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ReviewApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approvalId", "runId", "approvalStatus", "reviewedEmail", "validationStatus", "updatedAt"],
+      "properties": {
+        "approvalId": { "type": "string" },
+        "runId": { "type": "string" },
+        "approvalStatus": { "enum": ["pending", "approved", "rejected"] },
+        "reviewedEmail": { "oneOf": [{ "$ref": "#/$defs/EmailDraft" }, { "type": "null" }] },
+        "validationStatus": { "oneOf": [{ "$ref": "#/$defs/ClaimStatus" }, { "type": "null" }] },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "reviewer": { "type": "string" }
       }
     },
     "WorkflowError": {
@@ -171,9 +301,13 @@
         "findings": { "type": "array", "items": { "$ref": "#/$defs/ResearchFinding" } },
         "signals": { "type": "array", "items": { "$ref": "#/$defs/BusinessSignal" } },
         "selectedSignal": { "$ref": "#/$defs/BusinessSignal" },
-        "score": { "$ref": "#/$defs/SignalScore" },
+        "research": { "$ref": "#/$defs/ResearchCollectionResult" },
+        "signalExtraction": { "$ref": "#/$defs/SignalExtractionResult" },
+        "signalScoring": { "$ref": "#/$defs/SignalScoringResult" },
         "emailDraft": { "$ref": "#/$defs/EmailDraft" },
+        "emailGeneration": { "$ref": "#/$defs/EmailGenerationResult" },
         "validation": { "$ref": "#/$defs/ValidationResult" },
+        "approval": { "$ref": "#/$defs/ReviewApproval" },
         "reviewStatus": { "enum": ["draft", "approved", "rejected"] },
         "error": { "$ref": "#/$defs/WorkflowError" }
       }

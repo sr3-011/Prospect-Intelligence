@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { AlertCircle, ArrowLeft, Check, CheckCircle2, Globe2, LoaderCircle, UserRound } from 'lucide-react';
 import Link from 'next/link';
 import { ProspectWebhookError, submitProspectToWebhook, type ProspectWebhookSuccess, type ProspectWebhookValidationError } from '@/services/prospect-webhook';
+import { useRouter } from 'next/navigation';
+import { saveReviewEnvelope } from '@/services/review-session';
 
 const initialData = {
   prospectName: '',
@@ -15,6 +17,7 @@ const initialData = {
 };
 
 export function ProspectForm() {
+  const router = useRouter();
   const [form, setForm] = useState(initialData);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -67,6 +70,8 @@ export function ProspectForm() {
     try {
       const result = await submitProspectToWebhook(form);
       setSuccess(result);
+      saveReviewEnvelope({ origin: 'live', payload: result });
+      router.push('/review');
     } catch (caught) {
       if (caught instanceof ProspectWebhookError) {
         setError(caught.message);
