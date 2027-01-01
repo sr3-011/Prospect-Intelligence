@@ -36,11 +36,10 @@ export class ProspectWebhookError extends Error {
 }
 
 export async function submitProspectToWebhook(input: ProspectInput): Promise<ProspectWebhookSuccess> {
-  const webhookUrl = process.env.NEXT_PUBLIC_N8N_M4_WEBHOOK_URL?.trim()
-    || process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL?.trim();
+  const webhookUrl = process.env.NEXT_PUBLIC_N8N_M4_WEBHOOK_URL?.trim();
 
   if (!webhookUrl) {
-    throw new ProspectWebhookError('Webhook URL is not configured. Set NEXT_PUBLIC_N8N_M4_WEBHOOK_URL first, and NEXT_PUBLIC_N8N_WEBHOOK_URL as a fallback.', 0);
+    throw new ProspectWebhookError('Live research is not available right now. You can still try the synthetic demos below.', 0);
   }
 
   const payload: ProspectInput = {
